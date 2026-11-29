@@ -73,7 +73,7 @@ jobs:
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
         with:
-          bun-version: '1.4.2'
+          bun-version: '1.4.5'
 
       - name: Setup Node for npm publishing
         uses: actions/setup-node@v7
@@ -231,7 +231,7 @@ jobs:
           if node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/doctor' ? 0 : 1)"; then
             bun ./dist/cli/standalone.js validate . --enforce-repository-metadata
           else
-            BUN_INSTALL_CACHE_DIR="${RUNNER_TEMP}/doctor-cache" bunx @ankhorage/doctor@0.15.21 validate . --enforce-repository-metadata
+            BUN_INSTALL_CACHE_DIR="${RUNNER_TEMP}/doctor-cache" bunx @ankhorage/doctor@0.15.24 validate . --enforce-repository-metadata
           fi
 
       - name: Determine immutable pre-publish release intent
@@ -294,6 +294,7 @@ jobs:
         id: release
         if: hashFiles('.changeset/config.json') != ''
         env:
+          GITHUB_TOKEN: ${{ steps.release-token.outputs.token }}
           HIGHEST_PUBLISHED_VERSION: ${{ steps.release-baseline.outputs.highest_published_version }}
         run: |
           if [ -z "$(find .changeset -maxdepth 1 -type f -name '*.md' ! -name README.md -print -quit)" ]; then
@@ -461,7 +462,7 @@ jobs:
           const expo = declared ?? (major === undefined ? undefined : '~' + major + '.0.0');
           const react = dependencies.react ?? peerDependencies.react;
           const reactNative = dependencies['react-native'] ?? peerDependencies['react-native'];
-          if (expo === undefined && react === undefined && reactNative === undefined) process.exit(0);
+          if (expo === undefined && reactNative === undefined) process.exit(0);
           if (typeof react !== 'string' || typeof reactNative !== 'string') {
             throw new Error(`React Native platform verification requires declared React and React Native versions; received React=${String(react)}, React Native=${String(reactNative)}.`);
           }
