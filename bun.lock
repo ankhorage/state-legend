@@ -9,7 +9,7 @@
         "@legendapp/state": "beta",
       },
       "devDependencies": {
-        "@ankhorage/devtools": "^2.17.1",
+        "@ankhorage/devtools": "^2.17.2",
         "@ankhorage/paradox": "^0.7.2",
         "@types/bun": "^1.4.5",
         "@types/node": "^26.6.11",
