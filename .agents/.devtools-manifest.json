@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "sourceDevtoolsVersion": "2.18.6",
+  "sourceDevtoolsVersion": "2.18.8",
   "skills": {
     "ankhorage-coding-rules": {
       "files": {
         ".agents/skills/ankhorage-coding-rules/agents/openai.yaml": "sha256:d4c418aba3af19bd7cab27ccf6f86a14af426646b0d9c66ae9535fc3b7f861bb",
-        ".agents/skills/ankhorage-coding-rules/SKILL.md": "sha256:079887e513f515dc1e362b84c5e134624b2a30928c32f927949c090757acffc5"
+        ".agents/skills/ankhorage-coding-rules/SKILL.md": "sha256:880b584c7be135ad508b16933c2e0ca50cd1edbfdd2160b5f07bad2c27940fa9"
       }
     },
     "ankhorage-project-structure": {
