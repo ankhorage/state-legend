@@ -10,7 +10,7 @@ import {
 } from '@ankhorage/contracts/state';
 import { observable } from '@legendapp/state';
 
-import { applyStateUpdate } from './applyStateUpdate';
+import { applyStateUpdate } from './features/state-adapter/applyStateUpdate';
 
 export interface LegendStateAdapterOptions {
   readonly initialState?: Record<string, StateValue>;
