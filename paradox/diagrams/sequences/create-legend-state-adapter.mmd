@@ -5,6 +5,7 @@ sequenceDiagram
   participant participant_createLegendStateContext as createLegendStateContext
   participant participant_createSetOperation as createSetOperation
   participant participant_createSubscribeOperation as createSubscribeOperation
+  participant participant_createUpdateOperation as createUpdateOperation
   participant participant_observable as observable
   participant_createLegendStateAdapter->>participant_createLegendStateContext: createLegendStateContext()
   participant_createLegendStateContext->>participant_observable: observable()
@@ -14,6 +15,8 @@ sequenceDiagram
   participant_createGetOperation-->>participant_createLegendStateAdapter: return
   participant_createLegendStateAdapter->>participant_createSetOperation: createSetOperation()
   participant_createSetOperation-->>participant_createLegendStateAdapter: return
+  participant_createLegendStateAdapter->>participant_createUpdateOperation: createUpdateOperation()
+  participant_createUpdateOperation-->>participant_createLegendStateAdapter: return
   participant_createLegendStateAdapter->>participant_createSubscribeOperation: createSubscribeOperation()
   participant_createSubscribeOperation-->>participant_createLegendStateAdapter: return
   participant_createLegendStateAdapter->>participant_createDeleteOperation: createDeleteOperation()

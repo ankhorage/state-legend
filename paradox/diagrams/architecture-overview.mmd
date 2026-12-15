@@ -2,4 +2,7 @@ graph TD
   package__ankhorage_state_legend["@ankhorage/state-legend"]
   entrypoint_src_index_ts["src/index.ts"]
   package__ankhorage_state_legend --> entrypoint_src_index_ts
+  module_src_features_state_adapter_applyStateUpdate_ts["src/features/state-adapter/applyStateUpdate.ts"]
+  package__ankhorage_state_legend -.-> module_src_features_state_adapter_applyStateUpdate_ts
   module_src_index_ts["src/index.ts"]
+  module_src_index_ts --> module_src_features_state_adapter_applyStateUpdate_ts

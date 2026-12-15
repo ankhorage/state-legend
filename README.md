@@ -3,14 +3,25 @@
 
 # @ankhorage/state-legend
 
-![license: MIT](././paradox/badges/license.svg) ![npm: v0.1.20](././paradox/badges/npm.svg) ![runtime: bun](././paradox/badges/runtime.svg) ![typescript: strict](././paradox/badges/typescript.svg) ![eslint: checked](././paradox/badges/eslint.svg) ![prettier: checked](././paradox/badges/prettier.svg) ![build: checked](././paradox/badges/build.svg) ![tests: checked](././paradox/badges/tests.svg) ![docs: paradox](././paradox/badges/docs.svg)
+![license: MIT](././paradox/badges/license.svg) ![npm: v0.1.21](././paradox/badges/npm.svg) ![runtime: bun](././paradox/badges/runtime.svg) ![typescript: strict](././paradox/badges/typescript.svg) ![eslint: checked](././paradox/badges/eslint.svg) ![prettier: checked](././paradox/badges/prettier.svg) ![build: checked](././paradox/badges/build.svg) ![tests: configured](././paradox/badges/tests.svg) ![paradox: warnings](././paradox/badges/docs.svg)
 
-## Generated documentation
+Adapts Legend State to Ankhorage state contracts.
 
-- [Interactive documentation app](././paradox/index.html)
-- [Public API reference](././paradox/exports.md)
-- [Component registry](././paradox/components.md)
-- [Architecture overview](././paradox/diagrams/architecture-overview.mmd)
-- [Module relationships](././paradox/diagrams/module-relationships.mmd)
-- [Export graph](././paradox/diagrams/export-graph.mmd)
-- [createLegendStateAdapter sequence](././paradox/diagrams/sequences/create-legend-state-adapter.mmd)
+Provide a dedicated state implementation boundary so consumers use Ankhorage state contracts rather than Legend State directly.
+
+## Documentation
+
+Open `./paradox/index.html` locally in your browser to browse the complete documentation.
+
+## Contributors
+
+<a href="https://github.com/ankhorage-renovate-sync%5Bbot%5D"><img src="https://avatars.githubusercontent.com/u/323340348?s=64" width="40" height="40" alt="ankhorage-renovate-sync%5Bbot%5D" /></a>
+<a href="https://github.com/renovate%5Bbot%5D"><img src="https://avatars.githubusercontent.com/u/29139614?s=64" width="40" height="40" alt="renovate%5Bbot%5D" /></a>
+<a href="https://github.com/artiphishle"><img src="https://avatars.githubusercontent.com/u/137318798?s=64" width="40" height="40" alt="artiphishle" /></a>
+<a href="https://github.com/github-actions%5Bbot%5D"><img src="https://avatars.githubusercontent.com/u/41898282?s=64" width="40" height="40" alt="github-actions%5Bbot%5D" /></a>
+
+## Donation
+
+If this project is useful to you, you can support its continued development.
+
+[Support @ankhorage](https://github.com/sponsors/ankhorage)

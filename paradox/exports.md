@@ -4,7 +4,7 @@
 
 Kind: `function`
 Module: `src/index.ts`
-Source: `src/index.ts:39:1`
+Source: `src/index.ts:52:1`
 
 ### Signatures
 
@@ -16,10 +16,10 @@ Source: `src/index.ts:39:1`
 
 Kind: `type`
 Module: `src/index.ts`
-Source: `src/index.ts:12:1`
+Source: `src/index.ts:15:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| initialState | property | `Record<string, import("@ankhorage/contracts/dist/serializable").SerializableValue> \| undefined` | no |  |
+| initialState | property | `Record<string, import("@ankhorage/contracts").SerializableValue> \| undefined` | no |  |

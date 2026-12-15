@@ -116,7 +116,8 @@
       <aside class="sidebar">
         <p class="muted">Generated with Paradox</p>
         <h1>@ankhorage/state-legend</h1>
-        <p></p>
+        <p>Adapts Legend State to Ankhorage state contracts.</p>
+        <p>Provide a dedicated state implementation boundary so consumers use Ankhorage state contracts rather than Legend State directly.</p>
         <input id="search" class="search" type="search" placeholder="Search current view" />
         <nav aria-label="Documentation sections">
           <ul class="nav-list">
@@ -127,9 +128,14 @@
               </button>
             </li>
             <li>
+    <button class="nav-button" type="button" data-target="src/features/state-adapter/applyStateUpdate.ts">
+      src/features/state-adapter/applyStateUpdate.ts
+      <small>2 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/index.ts">
       src/index.ts
-      <small>18 functions</small>
+      <small>21 functions</small>
     </button>
   </li>
           </ul>
@@ -143,7 +149,7 @@
       <div class="summary">
         <div><strong>2</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>1</strong><span class="muted">modules</span></div>
+        <div><strong>2</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -151,13 +157,27 @@
         <li><code>src/index.ts</code></li>
       </ul>
     </section>
+
     
     <section class="panel">
+    <h2>Policy findings</h2>
+    <article class="item" data-search="documentation.public-function.description warning Exported function createLegendStateAdapter has no documentation description. src/index.ts">
+          <h3>documentation.public-function.description</h3>
+          <p><strong>warning</strong> — Exported function createLegendStateAdapter has no documentation description.</p>
+          <p class="muted"><code>src/index.ts:52</code></p>
+        </article>
+  </section>
+    <section class="panel">
       <h2>Modules</h2>
-      <article class="item" data-search="src/index.ts createLegendStateAdapter LegendStateAdapterOptions">
+      <article class="item" data-search="src/features/state-adapter/applyStateUpdate.ts applyStateUpdate">
+    <h3>src/features/state-adapter/applyStateUpdate.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>applyStateUpdate</code></p>
+  </article><article class="item" data-search="src/index.ts src/features/state-adapter/applyStateUpdate.ts createLegendStateAdapter LegendStateAdapterOptions">
     <h3>src/index.ts</h3>
     <p class="muted">Configured entrypoint</p>
-    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Dependencies:</strong> <code>src/features/state-adapter/applyStateUpdate.ts</code></p>
     <p><strong>Exports:</strong> <code>createLegendStateAdapter</code>, <code>LegendStateAdapterOptions</code></p>
   </article>
     </section>
@@ -166,9 +186,11 @@
       
             <section>
               <h3>src/index.ts</h3>
-              <article class="item" id="symbol-createlegendstateadapter" data-search="createLegendStateAdapter function src/index.ts  LegendStateAdapterOptions (options?: LegendStateAdapterOptions) =&gt; StateAdapter">
+              <article class="item" id="symbol-createlegendstateadapter" data-search="createLegendStateAdapter  function src/index.ts  LegendStateAdapterOptions (options?: LegendStateAdapterOptions) =&gt; StateAdapter">
     <h4>createLegendStateAdapter</h4>
-    <p class="muted">function • <code>src/index.ts:39:1</code></p>
+    
+    <p class="muted">function • <code>src/index.ts:52:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">LegendStateAdapterOptions</li></ul></div>
@@ -189,9 +211,11 @@
         <p><strong>Returns:</strong> <code>StateAdapter</code></p>
       </div>
     
-  </article><article class="item" id="symbol-legendstateadapteroptions" data-search="LegendStateAdapterOptions type src/index.ts ">
+  </article><article class="item" id="symbol-legendstateadapteroptions" data-search="LegendStateAdapterOptions  type src/index.ts ">
     <h4>LegendStateAdapterOptions</h4>
-    <p class="muted">type • <code>src/index.ts:12:1</code></p>
+    
+    <p class="muted">type • <code>src/index.ts:15:1</code></p>
+    
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
@@ -202,7 +226,7 @@
       <tr>
             <td><code>initialState</code></td>
             <td>property</td>
-            <td><code>Record&lt;string, import(&quot;@ankhorage/contracts/dist/serializable&quot;).SerializableValue&gt; | undefined</code></td>
+            <td><code>Record&lt;string, import(&quot;@ankhorage/contracts&quot;).SerializableValue&gt; | undefined</code></td>
             <td>no</td>
             <td></td>
           </tr>
@@ -224,7 +248,10 @@
   package__ankhorage_state_legend[&quot;@ankhorage/state-legend&quot;]
   entrypoint_src_index_ts[&quot;src/index.ts&quot;]
   package__ankhorage_state_legend --&gt; entrypoint_src_index_ts
+  module_src_features_state_adapter_applyStateUpdate_ts[&quot;src/features/state-adapter/applyStateUpdate.ts&quot;]
+  package__ankhorage_state_legend -.-&gt; module_src_features_state_adapter_applyStateUpdate_ts
   module_src_index_ts[&quot;src/index.ts&quot;]
+  module_src_index_ts --&gt; module_src_features_state_adapter_applyStateUpdate_ts
 </div>
     <details>
       <summary>View Mermaid source</summary>
@@ -232,25 +259,33 @@
   package__ankhorage_state_legend[&quot;@ankhorage/state-legend&quot;]
   entrypoint_src_index_ts[&quot;src/index.ts&quot;]
   package__ankhorage_state_legend --&gt; entrypoint_src_index_ts
+  module_src_features_state_adapter_applyStateUpdate_ts[&quot;src/features/state-adapter/applyStateUpdate.ts&quot;]
+  package__ankhorage_state_legend -.-&gt; module_src_features_state_adapter_applyStateUpdate_ts
   module_src_index_ts[&quot;src/index.ts&quot;]
+  module_src_index_ts --&gt; module_src_features_state_adapter_applyStateUpdate_ts
 </pre>
     </details>
   </article><article class="item" data-search="Module relationships diagrams/module-relationships.mmd">
     <h3>Module relationships</h3>
     <p class="muted"><code>diagrams/module-relationships.mmd</code></p>
     <div class="mermaid">graph LR
+  module_src_features_state_adapter_applyStateUpdate_ts[&quot;src/features/state-adapter/applyStateUpdate.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
+  module_src_index_ts --&gt; module_src_features_state_adapter_applyStateUpdate_ts
 </div>
     <details>
       <summary>View Mermaid source</summary>
       <pre>graph LR
+  module_src_features_state_adapter_applyStateUpdate_ts[&quot;src/features/state-adapter/applyStateUpdate.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
+  module_src_index_ts --&gt; module_src_features_state_adapter_applyStateUpdate_ts
 </pre>
     </details>
   </article><article class="item" data-search="Export graph diagrams/export-graph.mmd">
     <h3>Export graph</h3>
     <p class="muted"><code>diagrams/export-graph.mmd</code></p>
     <div class="mermaid">graph LR
+  module_src_features_state_adapter_applyStateUpdate_ts[&quot;src/features/state-adapter/applyStateUpdate.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   export_createLegendStateAdapter[&quot;createLegendStateAdapter&quot;]
   module_src_index_ts --&gt; export_createLegendStateAdapter
@@ -261,6 +296,7 @@
     <details>
       <summary>View Mermaid source</summary>
       <pre>graph LR
+  module_src_features_state_adapter_applyStateUpdate_ts[&quot;src/features/state-adapter/applyStateUpdate.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   export_createLegendStateAdapter[&quot;createLegendStateAdapter&quot;]
   module_src_index_ts --&gt; export_createLegendStateAdapter
@@ -279,6 +315,7 @@
   participant participant_createLegendStateContext as createLegendStateContext
   participant participant_createSetOperation as createSetOperation
   participant participant_createSubscribeOperation as createSubscribeOperation
+  participant participant_createUpdateOperation as createUpdateOperation
   participant participant_observable as observable
   participant_createLegendStateAdapter-&gt;&gt;participant_createLegendStateContext: createLegendStateContext()
   participant_createLegendStateContext-&gt;&gt;participant_observable: observable()
@@ -288,6 +325,8 @@
   participant_createGetOperation--&gt;&gt;participant_createLegendStateAdapter: return
   participant_createLegendStateAdapter-&gt;&gt;participant_createSetOperation: createSetOperation()
   participant_createSetOperation--&gt;&gt;participant_createLegendStateAdapter: return
+  participant_createLegendStateAdapter-&gt;&gt;participant_createUpdateOperation: createUpdateOperation()
+  participant_createUpdateOperation--&gt;&gt;participant_createLegendStateAdapter: return
   participant_createLegendStateAdapter-&gt;&gt;participant_createSubscribeOperation: createSubscribeOperation()
   participant_createSubscribeOperation--&gt;&gt;participant_createLegendStateAdapter: return
   participant_createLegendStateAdapter-&gt;&gt;participant_createDeleteOperation: createDeleteOperation()
@@ -302,6 +341,7 @@
   participant participant_createLegendStateContext as createLegendStateContext
   participant participant_createSetOperation as createSetOperation
   participant participant_createSubscribeOperation as createSubscribeOperation
+  participant participant_createUpdateOperation as createUpdateOperation
   participant participant_observable as observable
   participant_createLegendStateAdapter-&gt;&gt;participant_createLegendStateContext: createLegendStateContext()
   participant_createLegendStateContext-&gt;&gt;participant_observable: observable()
@@ -311,6 +351,8 @@
   participant_createGetOperation--&gt;&gt;participant_createLegendStateAdapter: return
   participant_createLegendStateAdapter-&gt;&gt;participant_createSetOperation: createSetOperation()
   participant_createSetOperation--&gt;&gt;participant_createLegendStateAdapter: return
+  participant_createLegendStateAdapter-&gt;&gt;participant_createUpdateOperation: createUpdateOperation()
+  participant_createUpdateOperation--&gt;&gt;participant_createLegendStateAdapter: return
   participant_createLegendStateAdapter-&gt;&gt;participant_createSubscribeOperation: createSubscribeOperation()
   participant_createSubscribeOperation--&gt;&gt;participant_createLegendStateAdapter: return
   participant_createLegendStateAdapter-&gt;&gt;participant_createDeleteOperation: createDeleteOperation()
@@ -319,83 +361,113 @@
     </details>
   </article>
     </section>
+          <section class="panel" data-search="donation sponsor support">
+            <h2>Donation</h2>
+            <p>If this project is useful to you, you can support its continued development.</p>
+            <p><a href="https://github.com/sponsors/ankhorage">Support @ankhorage</a></p>
+          </section>
         </section>
-        <section id="view-src-index-ts" class="view" data-view="src/index.ts" hidden>
+        <section id="view-src-features-state-adapter-applystateupdate-ts" class="view" data-view="src/features/state-adapter/applyStateUpdate.ts" hidden>
+    <section class="panel">
+      <h2>src/features/state-adapter/applyStateUpdate.ts</h2>
+      <article class="item" data-search="applyStateUpdate src/features/state-adapter/applyStateUpdate.ts Applies one supported atomic update without observing an intermediate state.">
+    <h3>applyStateUpdate</h3>
+    <p class="muted"><code>src/features/state-adapter/applyStateUpdate.ts:5:1</code></p>
+    <p>Applies one supported atomic update without observing an intermediate state.</p>
+</article><article class="item" data-search="isStateValueArray src/features/state-adapter/applyStateUpdate.ts Narrows a serializable value to an element-preserving state array.">
+    <h3>isStateValueArray</h3>
+    <p class="muted"><code>src/features/state-adapter/applyStateUpdate.ts:24:1</code></p>
+    <p>Narrows a serializable value to an element-preserving state array.</p>
+</article>
+    </section>
+  </section><section id="view-src-index-ts" class="view" data-view="src/index.ts" hidden>
     <section class="panel">
       <h2>src/index.ts</h2>
       <article class="item" data-search="createLegendStateAdapter src/index.ts ">
     <h3>createLegendStateAdapter</h3>
-    <p class="muted"><code>src/index.ts:39:1</code></p>
+    <p class="muted"><code>src/index.ts:52:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="createLegendStateContext src/index.ts ">
+</article><article class="item" data-search="createLegendStateContext src/index.ts ">
     <h3>createLegendStateContext</h3>
-    <p class="muted"><code>src/index.ts:54:1</code></p>
+    <p class="muted"><code>src/index.ts:68:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="readRootState src/index.ts ">
+</article><article class="item" data-search="readRootState src/index.ts ">
     <h3>readRootState</h3>
-    <p class="muted"><code>src/index.ts:57:9</code></p>
+    <p class="muted"><code>src/index.ts:72:9</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="writeRootState src/index.ts ">
+</article><article class="item" data-search="writeRootState src/index.ts ">
     <h3>writeRootState</h3>
-    <p class="muted"><code>src/index.ts:61:9</code></p>
+    <p class="muted"><code>src/index.ts:76:9</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="emit src/index.ts ">
+</article><article class="item" data-search="emit src/index.ts ">
     <h3>emit</h3>
-    <p class="muted"><code>src/index.ts:64:9</code></p>
+    <p class="muted"><code>src/index.ts:81:9</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="createGetOperation src/index.ts ">
+</article><article class="item" data-search="createGetOperation src/index.ts ">
     <h3>createGetOperation</h3>
-    <p class="muted"><code>src/index.ts:78:1</code></p>
+    <p class="muted"><code>src/index.ts:102:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="createSetOperation src/index.ts ">
+</article><article class="item" data-search="createSetOperation src/index.ts ">
     <h3>createSetOperation</h3>
-    <p class="muted"><code>src/index.ts:89:1</code></p>
+    <p class="muted"><code>src/index.ts:113:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="createSubscribeOperation src/index.ts ">
+</article><article class="item" data-search="createUpdateOperation src/index.ts ">
+    <h3>createUpdateOperation</h3>
+    <p class="muted"><code>src/index.ts:128:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="createSubscribeOperation src/index.ts ">
     <h3>createSubscribeOperation</h3>
-    <p class="muted"><code>src/index.ts:104:1</code></p>
+    <p class="muted"><code>src/index.ts:146:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="wrappedListener src/index.ts ">
+</article><article class="item" data-search="wrappedListener src/index.ts ">
     <h3>wrappedListener</h3>
-    <p class="muted"><code>src/index.ts:114:11</code></p>
+    <p class="muted"><code>src/index.ts:158:11</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="createDeleteOperation src/index.ts ">
+</article><article class="item" data-search="createDeleteOperation src/index.ts ">
     <h3>createDeleteOperation</h3>
-    <p class="muted"><code>src/index.ts:131:1</code></p>
-    <p class="empty">No description available.</p>
-  </article><article class="item" data-search="normalizePath src/index.ts ">
-    <h3>normalizePath</h3>
-    <p class="muted"><code>src/index.ts:143:1</code></p>
-    <p class="empty">No description available.</p>
-  </article><article class="item" data-search="pathPartsToKey src/index.ts ">
-    <h3>pathPartsToKey</h3>
-    <p class="muted"><code>src/index.ts:157:1</code></p>
-    <p class="empty">No description available.</p>
-  </article><article class="item" data-search="readPath src/index.ts ">
-    <h3>readPath</h3>
-    <p class="muted"><code>src/index.ts:161:1</code></p>
-    <p class="empty">No description available.</p>
-  </article><article class="item" data-search="setPath src/index.ts ">
-    <h3>setPath</h3>
     <p class="muted"><code>src/index.ts:175:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="deletePath src/index.ts ">
+</article><article class="item" data-search="normalizePath src/index.ts ">
+    <h3>normalizePath</h3>
+    <p class="muted"><code>src/index.ts:187:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="pathPartsToKey src/index.ts Builds a segment-based identity so paths such as `[&quot;a.b&quot;]` and `[&quot;a&quot;, &quot;b&quot;]` never collide.">
+    <h3>pathPartsToKey</h3>
+    <p class="muted"><code>src/index.ts:202:1</code></p>
+    <p>Builds a segment-based identity so paths such as `[&quot;a.b&quot;]` and `[&quot;a&quot;, &quot;b&quot;]` never collide.</p>
+</article><article class="item" data-search="areStatePathsRelated src/index.ts Determines whether a mutation changes an ancestor, descendant, or exact subscription.">
+    <h3>areStatePathsRelated</h3>
+    <p class="muted"><code>src/index.ts:207:1</code></p>
+    <p>Determines whether a mutation changes an ancestor, descendant, or exact subscription.</p>
+</article><article class="item" data-search="deliverNotification src/index.ts Notifies every related subscription with the value read from the notification&#39;s state.">
+    <h3>deliverNotification</h3>
+    <p class="muted"><code>src/index.ts:219:1</code></p>
+    <p>Notifies every related subscription with the value read from the notification&#39;s state.</p>
+</article><article class="item" data-search="readPath src/index.ts ">
+    <h3>readPath</h3>
+    <p class="muted"><code>src/index.ts:233:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="setPath src/index.ts ">
+    <h3>setPath</h3>
+    <p class="muted"><code>src/index.ts:247:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="deletePath src/index.ts ">
     <h3>deletePath</h3>
-    <p class="muted"><code>src/index.ts:216:1</code></p>
+    <p class="muted"><code>src/index.ts:288:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="isPlainStateRecord src/index.ts ">
+</article><article class="item" data-search="isPlainStateRecord src/index.ts ">
     <h3>isPlainStateRecord</h3>
-    <p class="muted"><code>src/index.ts:253:1</code></p>
+    <p class="muted"><code>src/index.ts:325:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="createError src/index.ts ">
+</article><article class="item" data-search="createError src/index.ts ">
     <h3>createError</h3>
-    <p class="muted"><code>src/index.ts:257:1</code></p>
+    <p class="muted"><code>src/index.ts:329:1</code></p>
     <p class="empty">No description available.</p>
-  </article><article class="item" data-search="createStateDataResult src/index.ts ">
+</article><article class="item" data-search="createStateDataResult src/index.ts ">
     <h3>createStateDataResult</h3>
-    <p class="muted"><code>src/index.ts:267:1</code></p>
+    <p class="muted"><code>src/index.ts:339:1</code></p>
     <p class="empty">No description available.</p>
-  </article>
+</article>
     </section>
   </section>
       </main>

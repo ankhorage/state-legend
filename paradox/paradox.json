@@ -1,9 +1,13 @@
 {
   "packageName": "@ankhorage/state-legend",
   "packageId": "@ankhorage/state-legend",
-  "description": "",
-  "collaborators": null,
-  "donation": null,
+  "description": "Adapts Legend State to Ankhorage state contracts.",
+  "purpose": "Provide a dedicated state implementation boundary so consumers use Ankhorage state contracts rather than Legend State directly.",
+  "productDocumentation": null,
+  "collaborators": true,
+  "donation": {
+    "account": "ankhorage"
+  },
   "badges": [
     {
       "id": "license",
@@ -14,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.1.20",
+      "value": "v0.1.21",
       "color": "cb3837"
     },
     {
@@ -50,30 +54,50 @@
     {
       "id": "tests",
       "label": "tests",
-      "value": "checked",
-      "color": "0a7f3f"
+      "value": "configured",
+      "color": "6f42c1"
     },
     {
       "id": "docs",
-      "label": "docs",
-      "value": "paradox",
-      "color": "0f766e"
+      "label": "paradox",
+      "value": "warnings",
+      "color": "ca8a04"
     }
   ],
-  "usage": null,
-  "readmeUsageDescription": null,
-  "readmeUsage": [],
-  "readmeCli": null,
-  "readmeConfig": null,
+  "usage": {
+    "packageName": "@ankhorage/state-legend",
+    "command": null
+  },
+  "usageEntries": [],
+  "exampleCount": 0,
+  "findings": [
+    {
+      "ruleId": "documentation.public-function.description",
+      "severity": "warning",
+      "message": "Exported function createLegendStateAdapter has no documentation description.",
+      "sourcePath": "src/index.ts",
+      "line": 52
+    }
+  ],
   "config": null,
   "entrypoints": [
     "src/index.ts"
   ],
   "modules": [
     {
+      "path": "src/features/state-adapter/applyStateUpdate.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "applyStateUpdate"
+      ]
+    },
+    {
       "path": "src/index.ts",
       "isEntrypoint": true,
-      "dependencies": [],
+      "dependencies": [
+        "src/features/state-adapter/applyStateUpdate.ts"
+      ],
       "exports": [
         "createLegendStateAdapter",
         "LegendStateAdapterOptions"
@@ -83,14 +107,16 @@
   "exports": [
     {
       "name": "createLegendStateAdapter",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "function",
       "modulePath": "src/index.ts",
       "sourceLocation": {
         "filePath": "src/index.ts",
-        "line": 39,
+        "line": 52,
         "column": 1
       },
       "exportPaths": [
@@ -119,14 +145,16 @@
     },
     {
       "name": "LegendStateAdapterOptions",
+      "title": null,
       "description": null,
       "isReadme": false,
-      "examples": [],
+      "see": [],
+      "security": [],
       "kind": "type",
       "modulePath": "src/index.ts",
       "sourceLocation": {
         "filePath": "src/index.ts",
-        "line": 12,
+        "line": 15,
         "column": 1
       },
       "exportPaths": [
@@ -138,7 +166,7 @@
         {
           "name": "initialState",
           "kind": "property",
-          "type": "Record<string, import(\"@ankhorage/contracts/dist/serializable\").SerializableValue> | undefined",
+          "type": "Record<string, import(\"@ankhorage/contracts\").SerializableValue> | undefined",
           "required": false,
           "description": null
         }
@@ -149,125 +177,142 @@
   "components": [],
   "sourceFunctions": [
     {
+      "name": "applyStateUpdate",
+      "description": "Applies one supported atomic update without observing an intermediate state.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/state-adapter/applyStateUpdate.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "isStateValueArray",
+      "description": "Narrows a serializable value to an element-preserving state array.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/state-adapter/applyStateUpdate.ts",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
       "name": "createLegendStateAdapter",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/index.ts",
-        "line": 39,
+        "line": 52,
         "column": 1
       }
     },
     {
       "name": "createLegendStateContext",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/index.ts",
-        "line": 54,
+        "line": 68,
         "column": 1
       }
     },
     {
       "name": "readRootState",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/index.ts",
-        "line": 57,
+        "line": 72,
         "column": 9
       }
     },
     {
       "name": "writeRootState",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/index.ts",
-        "line": 61,
+        "line": 76,
         "column": 9
       }
     },
     {
       "name": "emit",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/index.ts",
-        "line": 64,
+        "line": 81,
         "column": 9
       }
     },
     {
       "name": "createGetOperation",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/index.ts",
-        "line": 78,
+        "line": 102,
         "column": 1
       }
     },
     {
       "name": "createSetOperation",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/index.ts",
-        "line": 89,
+        "line": 113,
+        "column": 1
+      }
+    },
+    {
+      "name": "createUpdateOperation",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/index.ts",
+        "line": 128,
         "column": 1
       }
     },
     {
       "name": "createSubscribeOperation",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/index.ts",
-        "line": 104,
+        "line": 146,
         "column": 1
       }
     },
     {
       "name": "wrappedListener",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/index.ts",
-        "line": 114,
+        "line": 158,
         "column": 11
       }
     },
     {
       "name": "createDeleteOperation",
       "description": null,
-      "sourceLocation": {
-        "filePath": "src/index.ts",
-        "line": 131,
-        "column": 1
-      }
-    },
-    {
-      "name": "normalizePath",
-      "description": null,
-      "sourceLocation": {
-        "filePath": "src/index.ts",
-        "line": 143,
-        "column": 1
-      }
-    },
-    {
-      "name": "pathPartsToKey",
-      "description": null,
-      "sourceLocation": {
-        "filePath": "src/index.ts",
-        "line": 157,
-        "column": 1
-      }
-    },
-    {
-      "name": "readPath",
-      "description": null,
-      "sourceLocation": {
-        "filePath": "src/index.ts",
-        "line": 161,
-        "column": 1
-      }
-    },
-    {
-      "name": "setPath",
-      "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/index.ts",
         "line": 175,
@@ -275,38 +320,112 @@
       }
     },
     {
-      "name": "deletePath",
+      "name": "normalizePath",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/index.ts",
-        "line": 216,
+        "line": 187,
+        "column": 1
+      }
+    },
+    {
+      "name": "pathPartsToKey",
+      "description": "Builds a segment-based identity so paths such as `[\"a.b\"]` and `[\"a\", \"b\"]` never collide.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/index.ts",
+        "line": 202,
+        "column": 1
+      }
+    },
+    {
+      "name": "areStatePathsRelated",
+      "description": "Determines whether a mutation changes an ancestor, descendant, or exact subscription.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/index.ts",
+        "line": 207,
+        "column": 1
+      }
+    },
+    {
+      "name": "deliverNotification",
+      "description": "Notifies every related subscription with the value read from the notification's state.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/index.ts",
+        "line": 219,
+        "column": 1
+      }
+    },
+    {
+      "name": "readPath",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/index.ts",
+        "line": 233,
+        "column": 1
+      }
+    },
+    {
+      "name": "setPath",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/index.ts",
+        "line": 247,
+        "column": 1
+      }
+    },
+    {
+      "name": "deletePath",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/index.ts",
+        "line": 288,
         "column": 1
       }
     },
     {
       "name": "isPlainStateRecord",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/index.ts",
-        "line": 253,
+        "line": 325,
         "column": 1
       }
     },
     {
       "name": "createError",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/index.ts",
-        "line": 257,
+        "line": 329,
         "column": 1
       }
     },
     {
       "name": "createStateDataResult",
       "description": null,
+      "see": [],
+      "security": [],
       "sourceLocation": {
         "filePath": "src/index.ts",
-        "line": 267,
+        "line": 339,
         "column": 1
       }
     }
@@ -322,7 +441,13 @@
     }
   ],
   "graphs": {
-    "imports": [],
+    "imports": [
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/state-adapter/applyStateUpdate.ts",
+        "sourcePath": "src/index.ts"
+      }
+    ],
     "calls": [
       {
         "fromSymbol": "createLegendStateAdapter",
@@ -340,6 +465,12 @@
         "fromSymbol": "createLegendStateAdapter",
         "toSymbol": "createSetOperation",
         "callExpression": "createSetOperation",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromSymbol": "createLegendStateAdapter",
+        "toSymbol": "createUpdateOperation",
+        "callExpression": "createUpdateOperation",
         "sourcePath": "src/index.ts"
       },
       {
@@ -374,14 +505,14 @@
       },
       {
         "fromSymbol": "emit",
-        "toSymbol": "pathPartsToKey",
-        "callExpression": "pathPartsToKey",
+        "toSymbol": "readRootState",
+        "callExpression": "readRootState",
         "sourcePath": "src/index.ts"
       },
       {
         "fromSymbol": "emit",
-        "toSymbol": "listener",
-        "callExpression": "listener",
+        "toSymbol": "deliverNotification",
+        "callExpression": "deliverNotification",
         "sourcePath": "src/index.ts"
       },
       {
@@ -428,6 +559,12 @@
       },
       {
         "fromSymbol": "src/index.ts",
+        "toSymbol": "applyStateUpdate",
+        "callExpression": "applyStateUpdate",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromSymbol": "src/index.ts",
         "toSymbol": "pathPartsToKey",
         "callExpression": "pathPartsToKey",
         "sourcePath": "src/index.ts"
@@ -448,6 +585,30 @@
         "fromSymbol": "normalizePath",
         "toSymbol": "createError",
         "callExpression": "createError",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromSymbol": "areStatePathsRelated",
+        "toSymbol": "pathPartsToKey",
+        "callExpression": "pathPartsToKey",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromSymbol": "deliverNotification",
+        "toSymbol": "areStatePathsRelated",
+        "callExpression": "areStatePathsRelated",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromSymbol": "deliverNotification",
+        "toSymbol": "readPath",
+        "callExpression": "readPath",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromSymbol": "deliverNotification",
+        "toSymbol": "listener",
+        "callExpression": "listener",
         "sourcePath": "src/index.ts"
       },
       {
@@ -491,6 +652,12 @@
         "toSymbol": "deletePath",
         "callExpression": "deletePath",
         "sourcePath": "src/index.ts"
+      },
+      {
+        "fromSymbol": "applyStateUpdate",
+        "toSymbol": "isStateValueArray",
+        "callExpression": "isStateValueArray",
+        "sourcePath": "src/features/state-adapter/applyStateUpdate.ts"
       }
     ],
     "typeReferences": [
