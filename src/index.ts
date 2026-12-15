@@ -1,13 +1,16 @@
-import type {
-  StateAdapter,
-  StateAdapterError,
-  StateListener,
-  StatePath,
-  StateResult,
-  StateSubscription,
-  StateValue,
+import {
+  type StateAdapter,
+  type StateAdapterError,
+  type StateListener,
+  type StatePath,
+  type StateResult,
+  type StateSubscription,
+  type StateUpdate,
+  type StateValue,
 } from '@ankhorage/contracts/state';
 import { observable } from '@legendapp/state';
+
+import { applyStateUpdate } from './applyStateUpdate';
 
 export interface LegendStateAdapterOptions {
   readonly initialState?: Record<string, StateValue>;
@@ -29,9 +32,19 @@ type StateRecord = Record<string, StateValue>;
 
 type StateListenerSet = Set<(value: StateValue | undefined) => void>;
 
+interface StateListenerEntry {
+  readonly listeners: StateListenerSet;
+  readonly parts: readonly string[];
+}
+
+interface StateNotification {
+  readonly changedParts: readonly string[];
+  readonly state: StateRecord;
+}
+
 interface LegendStateContext {
-  readonly emit: (path: StatePath, value: StateValue | undefined) => void;
-  readonly listeners: Map<string, StateListenerSet>;
+  readonly emit: (path: StatePath) => void;
+  readonly listeners: Map<string, StateListenerEntry>;
   readonly readRootState: () => StateRecord;
   readonly writeRootState: (nextState: StateRecord) => void;
 }
@@ -46,6 +59,7 @@ export function createLegendStateAdapter(options: LegendStateAdapterOptions = {}
     },
     get: createGetOperation(context),
     set: createSetOperation(context),
+    update: createUpdateOperation(context),
     subscribe: createSubscribeOperation(context),
     delete: createDeleteOperation(context),
   };
@@ -53,7 +67,8 @@ export function createLegendStateAdapter(options: LegendStateAdapterOptions = {}
 
 function createLegendStateContext(options: LegendStateAdapterOptions): LegendStateContext {
   const root$ = observable<{ state: unknown }>({ state: { ...(options.initialState ?? {}) } });
-  const listeners = new Map<string, StateListenerSet>();
+  const listeners = new Map<string, StateListenerEntry>();
+  const notifications: StateNotification[] = [];
   const readRootState = (): StateRecord => {
     const currentState = root$.state.get();
     return isPlainStateRecord(currentState) ? currentState : {};
@@ -61,15 +76,24 @@ function createLegendStateContext(options: LegendStateAdapterOptions): LegendSta
   const writeRootState = (nextState: StateRecord) => {
     root$.state.set(nextState);
   };
-  const emit = (path: StatePath, value: StateValue | undefined) => {
-    const keyResult = normalizePath(path);
-    if (!keyResult.ok) return;
+  // Re-entrant mutations from listeners are queued so delivery stays ordered.
+  let isNotifying = false;
+  const emit = (path: StatePath) => {
+    const pathResult = normalizePath(path);
+    if (!pathResult.ok) return;
 
-    const listenersForPath = listeners.get(pathPartsToKey(keyResult.parts));
-    if (!listenersForPath) return;
+    notifications.push({ changedParts: pathResult.parts, state: readRootState() });
+    if (isNotifying) return;
 
-    for (const listener of listenersForPath) {
-      listener(value);
+    isNotifying = true;
+    try {
+      while (notifications.length > 0) {
+        const notification = notifications.shift();
+        if (notification === undefined) continue;
+        deliverNotification(listeners, notification);
+      }
+    } finally {
+      isNotifying = false;
     }
   };
   return { emit, listeners, readRootState, writeRootState };
@@ -96,8 +120,26 @@ function createSetOperation(context: LegendStateContext): StateAdapter['set'] {
     const nextStateResult = setPath(context.readRootState(), pathResult.parts, value);
     if (!nextStateResult.ok) return nextStateResult;
     context.writeRootState(nextStateResult.data);
-    context.emit(path, value);
+    context.emit(path);
     return { ok: true };
+  };
+}
+
+function createUpdateOperation(context: LegendStateContext): NonNullable<StateAdapter['update']> {
+  return function update<TValue extends StateValue = StateValue>(
+    path: StatePath,
+    stateUpdate: StateUpdate,
+  ): StateResult<TValue> {
+    const pathResult = normalizePath(path);
+    if (!pathResult.ok) return pathResult;
+    const rootState = context.readRootState();
+    const updateResult = applyStateUpdate(readPath(rootState, pathResult.parts), stateUpdate);
+    if (!updateResult.ok) return updateResult;
+    const nextStateResult = setPath(rootState, pathResult.parts, updateResult.data);
+    if (!nextStateResult.ok) return nextStateResult;
+    context.writeRootState(nextStateResult.data);
+    context.emit(path);
+    return createStateDataResult(updateResult.data as TValue);
   };
 }
 
@@ -109,17 +151,19 @@ function createSubscribeOperation(context: LegendStateContext): StateAdapter['su
     const pathResult = normalizePath(path);
     if (!pathResult.ok) return pathResult;
     const key = pathPartsToKey(pathResult.parts);
-    const listenersForPath =
-      context.listeners.get(key) ?? new Set<(value: StateValue | undefined) => void>();
+    const entry = context.listeners.get(key) ?? {
+      listeners: new Set<(value: StateValue | undefined) => void>(),
+      parts: pathResult.parts,
+    };
     const wrappedListener = (value: StateValue | undefined) => {
       listener({ path, value: value as TValue | undefined });
     };
-    listenersForPath.add(wrappedListener);
-    context.listeners.set(key, listenersForPath);
+    entry.listeners.add(wrappedListener);
+    context.listeners.set(key, entry);
     const subscription: StateSubscription = {
       unsubscribe() {
-        listenersForPath.delete(wrappedListener);
-        if (listenersForPath.size === 0) {
+        entry.listeners.delete(wrappedListener);
+        if (entry.listeners.size === 0) {
           context.listeners.delete(key);
         }
       },
@@ -135,7 +179,7 @@ function createDeleteOperation(context: LegendStateContext): NonNullable<StateAd
     const nextStateResult = deletePath(context.readRootState(), pathResult.parts);
     if (!nextStateResult.ok) return nextStateResult;
     context.writeRootState(nextStateResult.data);
-    context.emit(path, undefined);
+    context.emit(path);
     return { ok: true };
   };
 }
@@ -154,8 +198,36 @@ function normalizePath(path: StatePath): PathResolutionResult {
   };
 }
 
+/*** Builds a segment-based identity so paths such as `["a.b"]` and `["a", "b"]` never collide. */
 function pathPartsToKey(parts: readonly string[]): string {
-  return parts.join('.');
+  return JSON.stringify(parts);
+}
+
+/*** Determines whether a mutation changes an ancestor, descendant, or exact subscription. */
+function areStatePathsRelated(
+  changedParts: readonly string[],
+  subscribedParts: readonly string[],
+): boolean {
+  const sharedLength = Math.min(changedParts.length, subscribedParts.length);
+  return (
+    pathPartsToKey(changedParts.slice(0, sharedLength)) ===
+    pathPartsToKey(subscribedParts.slice(0, sharedLength))
+  );
+}
+
+/*** Notifies every related subscription with the value read from the notification's state. */
+function deliverNotification(
+  listeners: ReadonlyMap<string, StateListenerEntry>,
+  notification: StateNotification,
+): void {
+  for (const entry of [...listeners.values()]) {
+    if (!areStatePathsRelated(notification.changedParts, entry.parts)) continue;
+
+    const value = readPath(notification.state, entry.parts);
+    for (const listener of [...entry.listeners]) {
+      listener(value);
+    }
+  }
 }
 
 function readPath(source: StateRecord, parts: readonly string[]): StateValue | undefined {
