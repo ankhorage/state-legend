@@ -5,7 +5,7 @@
     "": {
       "name": "@ankhorage/state-legend",
       "dependencies": {
-        "@ankhorage/contracts": "^29.10.0",
+        "@ankhorage/contracts": "^29.11.0",
         "@legendapp/state": "beta",
       },
       "devDependencies": {
