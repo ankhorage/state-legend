@@ -1,5 +1,11 @@
 # @ankhorage/state-legend
 
+## 0.1.33
+
+### Patch Changes
+
+- 63e0732: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.1.32
 
 ### Patch Changes
