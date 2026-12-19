@@ -1,5 +1,11 @@
 # @ankhorage/state-legend
 
+## 0.1.38
+
+### Patch Changes
+
+- ecb7551: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.1.37
 
 ### Patch Changes
