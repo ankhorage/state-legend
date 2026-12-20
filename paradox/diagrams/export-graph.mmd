@@ -1,8 +1,22 @@
 graph LR
   module_src_features_state_adapter_applyStateUpdate_ts["src/features/state-adapter/applyStateUpdate.ts"]
+  module_src_features_state_adapter_statePaths_ts["src/features/state-adapter/statePaths.ts"]
+  module_src_features_state_persistence_createLegendStatePersistence_ts["src/features/state-persistence/createLegendStatePersistence.ts"]
   module_src_index_ts["src/index.ts"]
+  module_src_types_state_ts["src/types/state.ts"]
   export_createLegendStateAdapter["createLegendStateAdapter"]
   module_src_index_ts --> export_createLegendStateAdapter
+  export_createLegendStateAdapter -.-> export_LegendStateAdapter
   export_createLegendStateAdapter -.-> export_LegendStateAdapterOptions
+  export_LegendStateAdapter["LegendStateAdapter"]
+  module_src_index_ts --> export_LegendStateAdapter
   export_LegendStateAdapterOptions["LegendStateAdapterOptions"]
   module_src_index_ts --> export_LegendStateAdapterOptions
+  export_LegendStateAdapterOptions -.-> export_LegendStatePersistenceOptions
+  export_LegendStatePersistence["LegendStatePersistence"]
+  module_src_features_state_persistence_createLegendStatePersistence_ts --> export_LegendStatePersistence
+  export_LegendStatePersistence -.-> export_LegendStatePersistenceStatus
+  export_LegendStatePersistenceOptions["LegendStatePersistenceOptions"]
+  module_src_features_state_persistence_createLegendStatePersistence_ts --> export_LegendStatePersistenceOptions
+  export_LegendStatePersistenceStatus["LegendStatePersistenceStatus"]
+  module_src_features_state_persistence_createLegendStatePersistence_ts --> export_LegendStatePersistenceStatus

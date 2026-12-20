@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.1.39",
+      "value": "v0.2.0",
       "color": "cb3837"
     },
     {
@@ -60,8 +60,8 @@
     {
       "id": "docs",
       "label": "paradox",
-      "value": "warnings",
-      "color": "ca8a04"
+      "value": "canonical",
+      "color": "0a7f3f"
     }
   ],
   "usage": {
@@ -70,15 +70,7 @@
   },
   "usageEntries": [],
   "exampleCount": 0,
-  "findings": [
-    {
-      "ruleId": "documentation.public-function.description",
-      "severity": "warning",
-      "message": "Exported function createLegendStateAdapter has no documentation description.",
-      "sourcePath": "src/index.ts",
-      "line": 52
-    }
-  ],
+  "findings": [],
   "config": null,
   "entrypoints": [
     "src/index.ts"
@@ -93,14 +85,54 @@
       ]
     },
     {
+      "path": "src/features/state-adapter/statePaths.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/state.ts"
+      ],
+      "exports": [
+        "statePaths"
+      ]
+    },
+    {
+      "path": "src/features/state-persistence/createLegendStatePersistence.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/state-adapter/statePaths.ts",
+        "src/types/state.ts"
+      ],
+      "exports": [
+        "createLegendStatePersistence",
+        "LegendStatePersistence",
+        "LegendStatePersistenceOptions",
+        "LegendStatePersistenceStatus"
+      ]
+    },
+    {
       "path": "src/index.ts",
       "isEntrypoint": true,
       "dependencies": [
-        "src/features/state-adapter/applyStateUpdate.ts"
+        "src/features/state-adapter/applyStateUpdate.ts",
+        "src/features/state-adapter/statePaths.ts",
+        "src/features/state-persistence/createLegendStatePersistence.ts",
+        "src/types/state.ts"
       ],
       "exports": [
         "createLegendStateAdapter",
-        "LegendStateAdapterOptions"
+        "LegendStateAdapter",
+        "LegendStateAdapterOptions",
+        "LegendStatePersistence",
+        "LegendStatePersistenceOptions",
+        "LegendStatePersistenceStatus"
+      ]
+    },
+    {
+      "path": "src/types/state.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "PathResolutionResult",
+        "StateRecord"
       ]
     }
   ],
@@ -108,7 +140,7 @@
     {
       "name": "createLegendStateAdapter",
       "title": null,
-      "description": null,
+      "description": "Creates an in-memory Legend adapter with optional explicit selected-path persistence.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -116,18 +148,19 @@
       "modulePath": "src/index.ts",
       "sourceLocation": {
         "filePath": "src/index.ts",
-        "line": 52,
+        "line": 59,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "LegendStateAdapter",
         "LegendStateAdapterOptions"
       ],
       "signatures": [
         {
-          "label": "(options?: LegendStateAdapterOptions) => StateAdapter",
+          "label": "(options?: LegendStateAdapterOptions) => LegendStateAdapter",
           "parameters": [
             {
               "name": "options",
@@ -136,10 +169,32 @@
               "description": null
             }
           ],
-          "returnType": "StateAdapter",
+          "returnType": "LegendStateAdapter",
           "returnDescription": null
         }
       ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "LegendStateAdapter",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/index.ts",
+      "sourceLocation": {
+        "filePath": "src/index.ts",
+        "line": 32,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
       "members": [],
       "structuredRows": []
     },
@@ -154,7 +209,92 @@
       "modulePath": "src/index.ts",
       "sourceLocation": {
         "filePath": "src/index.ts",
-        "line": 15,
+        "line": 27,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "LegendStatePersistenceOptions"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "initialState",
+          "kind": "property",
+          "type": "Record<string, import(\"@ankhorage/contracts\").SerializableValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "persistence",
+          "kind": "property",
+          "type": "LegendStatePersistenceOptions | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "LegendStatePersistence",
+      "title": null,
+      "description": "Observes and explicitly initializes selected-path persistence.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/features/state-persistence/createLegendStatePersistence.ts",
+      "sourceLocation": {
+        "filePath": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "line": 27,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "LegendStatePersistenceStatus"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "getStatus",
+          "kind": "method",
+          "type": "() => LegendStatePersistenceStatus",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "hydrateAsync",
+          "kind": "method",
+          "type": "() => Promise<StateResult>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "subscribe",
+          "kind": "method",
+          "type": "(listener: (status: LegendStatePersistenceStatus) => void) => StateSubscription",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "LegendStatePersistenceOptions",
+      "title": null,
+      "description": "Selects the ordinary state paths persisted through a caller-provided local store.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/features/state-persistence/createLegendStatePersistence.ts",
+      "sourceLocation": {
+        "filePath": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "line": 14,
         "column": 1
       },
       "exportPaths": [
@@ -164,10 +304,61 @@
       "signatures": [],
       "members": [
         {
-          "name": "initialState",
+          "name": "key",
           "kind": "property",
-          "type": "Record<string, import(\"@ankhorage/contracts\").SerializableValue> | undefined",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "paths",
+          "kind": "property",
+          "type": "readonly StatePath[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "store",
+          "kind": "property",
+          "type": "LocalStorePort",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "LegendStatePersistenceStatus",
+      "title": null,
+      "description": "Describes whether explicitly configured persistence is ready or failed.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/features/state-persistence/createLegendStatePersistence.ts",
+      "sourceLocation": {
+        "filePath": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "line": 21,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "error",
+          "kind": "property",
+          "type": "StateAdapterError | undefined",
           "required": false,
+          "description": null
+        },
+        {
+          "name": "state",
+          "kind": "property",
+          "type": "\"idle\" | \"hydrating\" | \"ready\" | \"failed\"",
+          "required": true,
           "description": null
         }
       ],
@@ -199,24 +390,299 @@
       }
     },
     {
+      "name": "normalizePath",
+      "description": "Normalizes a StatePath into its non-empty, trimmed segments.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/state-adapter/statePaths.ts",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "pathPartsToKey",
+      "description": "Builds a segment-based identity so paths such as `['a.b']` and `['a', 'b']` never collide.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/state-adapter/statePaths.ts",
+        "line": 33,
+        "column": 1
+      }
+    },
+    {
+      "name": "areStatePathsRelated",
+      "description": "Determines whether a mutation changes an ancestor, descendant, or exact subscription.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/state-adapter/statePaths.ts",
+        "line": 38,
+        "column": 1
+      }
+    },
+    {
+      "name": "readPath",
+      "description": "Reads a serializable state value at a path without traversing non-record values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/state-adapter/statePaths.ts",
+        "line": 50,
+        "column": 1
+      }
+    },
+    {
+      "name": "setPath",
+      "description": "Returns a state copy with a value set at the selected path.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/state-adapter/statePaths.ts",
+        "line": 60,
+        "column": 1
+      }
+    },
+    {
+      "name": "deletePath",
+      "description": "Returns a state copy with the selected path removed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/state-adapter/statePaths.ts",
+        "line": 80,
+        "column": 1
+      }
+    },
+    {
+      "name": "createPathConflict",
+      "description": "Creates the deterministic path-conflict error shared by set and delete operations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/state-adapter/statePaths.ts",
+        "line": 100,
+        "column": 1
+      }
+    },
+    {
+      "name": "isPlainStateRecord",
+      "description": "Narrows unknown values to serializable record-shaped state.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/state-adapter/statePaths.ts",
+        "line": 112,
+        "column": 1
+      }
+    },
+    {
+      "name": "createError",
+      "description": "Creates one adapter error result.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/state-adapter/statePaths.ts",
+        "line": 117,
+        "column": 1
+      }
+    },
+    {
+      "name": "createStateDataResult",
+      "description": "Creates one adapter data result.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/state-adapter/statePaths.ts",
+        "line": 125,
+        "column": 1
+      }
+    },
+    {
+      "name": "createLegendStatePersistence",
+      "description": "Creates explicit hydration and ordered selected-path persistence for one adapter context.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "line": 41,
+        "column": 1
+      }
+    },
+    {
+      "name": "createStatusPublisher",
+      "description": "Publishes persistence status changes to observers.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "line": 65,
+        "column": 1
+      }
+    },
+    {
+      "name": "createPersistenceMutationListener",
+      "description": "Builds the mutation boundary that schedules only selected-path writes after readiness.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "line": 76,
+        "column": 1
+      }
+    },
+    {
+      "name": "scheduleWrite",
+      "description": "Schedules a selected-state snapshot after all earlier writes settle.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "line": 99,
+        "column": 1
+      }
+    },
+    {
+      "name": "hydratePersistenceAsync",
+      "description": "Shares concurrent initialization and makes completed initialization idempotent.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "line": 116,
+        "column": 1
+      }
+    },
+    {
+      "name": "initializePersistenceAsync",
+      "description": "Reads, validates, and applies the selected persisted snapshot once.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "line": 133,
+        "column": 1
+      }
+    },
+    {
+      "name": "applyReadResult",
+      "description": "Applies one local-store read result to the selected in-memory paths.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "line": 156,
+        "column": 1
+      }
+    },
+    {
+      "name": "failInitialization",
+      "description": "Publishes and returns one failed hydration result.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "line": 179,
+        "column": 1
+      }
+    },
+    {
+      "name": "createStatusSubscription",
+      "description": "Creates a status subscription without exposing persistence internals.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "line": 188,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolvePersistencePaths",
+      "description": "Validates persistence paths so only an explicit, non-overlapping state selection is stored.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "line": 202,
+        "column": 1
+      }
+    },
+    {
+      "name": "selectPersistedState",
+      "description": "Selects only configured state paths for serialization through the ordinary local-store port.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "line": 229,
+        "column": 1
+      }
+    },
+    {
+      "name": "parsePersistedState",
+      "description": "Parses and validates a serializable selected-state snapshot from the local-store port.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "line": 241,
+        "column": 1
+      }
+    },
+    {
+      "name": "applyPersistedState",
+      "description": "Applies only configured persisted paths, including persisted removals, to the current state.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "line": 256,
+        "column": 1
+      }
+    },
+    {
+      "name": "createPersistenceFailure",
+      "description": "Creates an observable failure without exposing persisted data or provider details.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "line": 271,
+        "column": 1
+      }
+    },
+    {
+      "name": "createPersistenceError",
+      "description": "Creates the public error value for one persistence failure.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "line": 276,
+        "column": 1
+      }
+    },
+    {
       "name": "createLegendStateAdapter",
-      "description": null,
+      "description": "Creates an in-memory Legend adapter with optional explicit selected-path persistence.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.ts",
-        "line": 52,
+        "line": 59,
         "column": 1
       }
     },
     {
       "name": "createLegendStateContext",
-      "description": null,
+      "description": "Creates the observable Legend State context behind the StateAdapter boundary.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.ts",
-        "line": 68,
+        "line": 82,
         "column": 1
       }
     },
@@ -227,7 +693,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.ts",
-        "line": 72,
+        "line": 87,
         "column": 9
       }
     },
@@ -238,62 +704,73 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.ts",
-        "line": 76,
+        "line": 91,
         "column": 9
       }
     },
     {
-      "name": "emit",
+      "name": "stateMutated",
       "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.ts",
-        "line": 81,
+        "line": 93,
         "column": 9
+      }
+    },
+    {
+      "name": "createEmitter",
+      "description": "Creates ordered notification delivery that handles re-entrant state mutations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/index.ts",
+        "line": 109,
+        "column": 1
       }
     },
     {
       "name": "createGetOperation",
-      "description": null,
+      "description": "Builds the StateAdapter get operation.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.ts",
-        "line": 102,
+        "line": 133,
         "column": 1
       }
     },
     {
       "name": "createSetOperation",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/index.ts",
-        "line": 113,
-        "column": 1
-      }
-    },
-    {
-      "name": "createUpdateOperation",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/index.ts",
-        "line": 128,
-        "column": 1
-      }
-    },
-    {
-      "name": "createSubscribeOperation",
-      "description": null,
+      "description": "Builds the StateAdapter set operation.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.ts",
         "line": 146,
+        "column": 1
+      }
+    },
+    {
+      "name": "createUpdateOperation",
+      "description": "Builds the StateAdapter append update operation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/index.ts",
+        "line": 162,
+        "column": 1
+      }
+    },
+    {
+      "name": "createSubscribeOperation",
+      "description": "Builds the StateAdapter subscription operation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/index.ts",
+        "line": 184,
         "column": 1
       }
     },
@@ -304,51 +781,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.ts",
-        "line": 158,
+        "line": 193,
         "column": 11
       }
     },
     {
       "name": "createDeleteOperation",
-      "description": null,
+      "description": "Builds the StateAdapter delete operation.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.ts",
-        "line": 175,
-        "column": 1
-      }
-    },
-    {
-      "name": "normalizePath",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/index.ts",
-        "line": 187,
-        "column": 1
-      }
-    },
-    {
-      "name": "pathPartsToKey",
-      "description": "Builds a segment-based identity so paths such as `[\"a.b\"]` and `[\"a\", \"b\"]` never collide.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/index.ts",
-        "line": 202,
-        "column": 1
-      }
-    },
-    {
-      "name": "areStatePathsRelated",
-      "description": "Determines whether a mutation changes an ancestor, descendant, or exact subscription.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/index.ts",
-        "line": 207,
+        "line": 210,
         "column": 1
       }
     },
@@ -359,73 +803,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.ts",
-        "line": 219,
-        "column": 1
-      }
-    },
-    {
-      "name": "readPath",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/index.ts",
-        "line": 233,
-        "column": 1
-      }
-    },
-    {
-      "name": "setPath",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/index.ts",
-        "line": 247,
-        "column": 1
-      }
-    },
-    {
-      "name": "deletePath",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/index.ts",
-        "line": 288,
-        "column": 1
-      }
-    },
-    {
-      "name": "isPlainStateRecord",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/index.ts",
-        "line": 325,
-        "column": 1
-      }
-    },
-    {
-      "name": "createError",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/index.ts",
-        "line": 329,
-        "column": 1
-      }
-    },
-    {
-      "name": "createStateDataResult",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/index.ts",
-        "line": 339,
+        "line": 223,
         "column": 1
       }
     }
@@ -436,7 +814,7 @@
       "name": "createLegendStateAdapter",
       "sourcePath": "src/index.ts",
       "symbolName": "createLegendStateAdapter",
-      "description": null,
+      "description": "Creates an in-memory Legend adapter with optional explicit selected-path persistence.",
       "isReadme": false
     }
   ],
@@ -446,6 +824,36 @@
         "fromPath": "src/index.ts",
         "toPath": "src/features/state-adapter/applyStateUpdate.ts",
         "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/state-adapter/statePaths.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/types/state.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/features/state-adapter/statePaths.ts",
+        "toPath": "src/types/state.ts",
+        "sourcePath": "src/features/state-adapter/statePaths.ts"
+      },
+      {
+        "fromPath": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "toPath": "src/types/state.ts",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromPath": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "toPath": "src/features/state-adapter/statePaths.ts",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
       }
     ],
     "calls": [
@@ -453,6 +861,12 @@
         "fromSymbol": "createLegendStateAdapter",
         "toSymbol": "createLegendStateContext",
         "callExpression": "createLegendStateContext",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromSymbol": "createLegendStateAdapter",
+        "toSymbol": "createLegendStatePersistence",
+        "callExpression": "createLegendStatePersistence",
         "sourcePath": "src/index.ts"
       },
       {
@@ -493,38 +907,56 @@
       },
       {
         "fromSymbol": "readRootState",
-        "toSymbol": "isPlainStateRecord",
-        "callExpression": "isPlainStateRecord",
+        "toSymbol": "isPlainRecord",
+        "callExpression": "statePaths.isPlainRecord",
         "sourcePath": "src/index.ts"
       },
       {
-        "fromSymbol": "emit",
-        "toSymbol": "normalizePath",
-        "callExpression": "normalizePath",
+        "fromSymbol": "createLegendStateContext",
+        "toSymbol": "createEmitter",
+        "callExpression": "createEmitter",
         "sourcePath": "src/index.ts"
       },
       {
-        "fromSymbol": "emit",
+        "fromSymbol": "stateMutated",
+        "toSymbol": "emit",
+        "callExpression": "emit",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromSymbol": "stateMutated",
+        "toSymbol": "listener",
+        "callExpression": "listener",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromSymbol": "src/index.ts",
+        "toSymbol": "normalize",
+        "callExpression": "statePaths.normalize",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromSymbol": "src/index.ts",
         "toSymbol": "readRootState",
         "callExpression": "readRootState",
         "sourcePath": "src/index.ts"
       },
       {
-        "fromSymbol": "emit",
+        "fromSymbol": "src/index.ts",
         "toSymbol": "deliverNotification",
         "callExpression": "deliverNotification",
         "sourcePath": "src/index.ts"
       },
       {
         "fromSymbol": "src/index.ts",
-        "toSymbol": "normalizePath",
-        "callExpression": "normalizePath",
+        "toSymbol": "createDataResult",
+        "callExpression": "statePaths.createDataResult",
         "sourcePath": "src/index.ts"
       },
       {
         "fromSymbol": "src/index.ts",
-        "toSymbol": "readPath",
-        "callExpression": "readPath",
+        "toSymbol": "read",
+        "callExpression": "statePaths.read",
         "sourcePath": "src/index.ts"
       },
       {
@@ -535,14 +967,8 @@
       },
       {
         "fromSymbol": "src/index.ts",
-        "toSymbol": "createStateDataResult",
-        "callExpression": "createStateDataResult",
-        "sourcePath": "src/index.ts"
-      },
-      {
-        "fromSymbol": "src/index.ts",
-        "toSymbol": "setPath",
-        "callExpression": "setPath",
+        "toSymbol": "set",
+        "callExpression": "statePaths.set",
         "sourcePath": "src/index.ts"
       },
       {
@@ -553,8 +979,8 @@
       },
       {
         "fromSymbol": "src/index.ts",
-        "toSymbol": "emit",
-        "callExpression": "context.emit",
+        "toSymbol": "stateMutated",
+        "callExpression": "context.stateMutated",
         "sourcePath": "src/index.ts"
       },
       {
@@ -565,8 +991,8 @@
       },
       {
         "fromSymbol": "src/index.ts",
-        "toSymbol": "pathPartsToKey",
-        "callExpression": "pathPartsToKey",
+        "toSymbol": "toKey",
+        "callExpression": "statePaths.toKey",
         "sourcePath": "src/index.ts"
       },
       {
@@ -577,32 +1003,20 @@
       },
       {
         "fromSymbol": "src/index.ts",
-        "toSymbol": "deletePath",
-        "callExpression": "deletePath",
-        "sourcePath": "src/index.ts"
-      },
-      {
-        "fromSymbol": "normalizePath",
-        "toSymbol": "createError",
-        "callExpression": "createError",
-        "sourcePath": "src/index.ts"
-      },
-      {
-        "fromSymbol": "areStatePathsRelated",
-        "toSymbol": "pathPartsToKey",
-        "callExpression": "pathPartsToKey",
+        "toSymbol": "delete",
+        "callExpression": "statePaths.delete",
         "sourcePath": "src/index.ts"
       },
       {
         "fromSymbol": "deliverNotification",
-        "toSymbol": "areStatePathsRelated",
-        "callExpression": "areStatePathsRelated",
+        "toSymbol": "areRelated",
+        "callExpression": "statePaths.areRelated",
         "sourcePath": "src/index.ts"
       },
       {
         "fromSymbol": "deliverNotification",
-        "toSymbol": "readPath",
-        "callExpression": "readPath",
+        "toSymbol": "read",
+        "callExpression": "statePaths.read",
         "sourcePath": "src/index.ts"
       },
       {
@@ -612,63 +1026,374 @@
         "sourcePath": "src/index.ts"
       },
       {
+        "fromSymbol": "applyStateUpdate",
+        "toSymbol": "isStateValueArray",
+        "callExpression": "isStateValueArray",
+        "sourcePath": "src/features/state-adapter/applyStateUpdate.ts"
+      },
+      {
+        "fromSymbol": "normalizePath",
+        "toSymbol": "createError",
+        "callExpression": "createError",
+        "sourcePath": "src/features/state-adapter/statePaths.ts"
+      },
+      {
+        "fromSymbol": "areStatePathsRelated",
+        "toSymbol": "pathPartsToKey",
+        "callExpression": "pathPartsToKey",
+        "sourcePath": "src/features/state-adapter/statePaths.ts"
+      },
+      {
         "fromSymbol": "readPath",
         "toSymbol": "isPlainStateRecord",
         "callExpression": "isPlainStateRecord",
-        "sourcePath": "src/index.ts"
+        "sourcePath": "src/features/state-adapter/statePaths.ts"
       },
       {
         "fromSymbol": "setPath",
         "toSymbol": "createError",
         "callExpression": "createError",
-        "sourcePath": "src/index.ts"
+        "sourcePath": "src/features/state-adapter/statePaths.ts"
+      },
+      {
+        "fromSymbol": "setPath",
+        "toSymbol": "createStateDataResult",
+        "callExpression": "createStateDataResult",
+        "sourcePath": "src/features/state-adapter/statePaths.ts"
       },
       {
         "fromSymbol": "setPath",
         "toSymbol": "isPlainStateRecord",
         "callExpression": "isPlainStateRecord",
-        "sourcePath": "src/index.ts"
+        "sourcePath": "src/features/state-adapter/statePaths.ts"
+      },
+      {
+        "fromSymbol": "setPath",
+        "toSymbol": "createPathConflict",
+        "callExpression": "createPathConflict",
+        "sourcePath": "src/features/state-adapter/statePaths.ts"
       },
       {
         "fromSymbol": "setPath",
         "toSymbol": "setPath",
         "callExpression": "setPath",
-        "sourcePath": "src/index.ts"
+        "sourcePath": "src/features/state-adapter/statePaths.ts"
       },
       {
         "fromSymbol": "deletePath",
         "toSymbol": "createError",
         "callExpression": "createError",
-        "sourcePath": "src/index.ts"
+        "sourcePath": "src/features/state-adapter/statePaths.ts"
+      },
+      {
+        "fromSymbol": "deletePath",
+        "toSymbol": "createStateDataResult",
+        "callExpression": "createStateDataResult",
+        "sourcePath": "src/features/state-adapter/statePaths.ts"
       },
       {
         "fromSymbol": "deletePath",
         "toSymbol": "isPlainStateRecord",
         "callExpression": "isPlainStateRecord",
-        "sourcePath": "src/index.ts"
+        "sourcePath": "src/features/state-adapter/statePaths.ts"
+      },
+      {
+        "fromSymbol": "deletePath",
+        "toSymbol": "createPathConflict",
+        "callExpression": "createPathConflict",
+        "sourcePath": "src/features/state-adapter/statePaths.ts"
       },
       {
         "fromSymbol": "deletePath",
         "toSymbol": "deletePath",
         "callExpression": "deletePath",
-        "sourcePath": "src/index.ts"
+        "sourcePath": "src/features/state-adapter/statePaths.ts"
       },
       {
-        "fromSymbol": "applyStateUpdate",
-        "toSymbol": "isStateValueArray",
-        "callExpression": "isStateValueArray",
-        "sourcePath": "src/features/state-adapter/applyStateUpdate.ts"
+        "fromSymbol": "createPathConflict",
+        "toSymbol": "createError",
+        "callExpression": "createError",
+        "sourcePath": "src/features/state-adapter/statePaths.ts"
+      },
+      {
+        "fromSymbol": "createLegendStatePersistence",
+        "toSymbol": "resolvePersistencePaths",
+        "callExpression": "resolvePersistencePaths",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "createLegendStatePersistence",
+        "toSymbol": "createStatusPublisher",
+        "callExpression": "createStatusPublisher",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "createLegendStatePersistence",
+        "toSymbol": "subscribeToMutations",
+        "callExpression": "context.subscribeToMutations",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "createLegendStatePersistence",
+        "toSymbol": "createPersistenceMutationListener",
+        "callExpression": "createPersistenceMutationListener",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "hydrateAsync",
+        "toSymbol": "hydratePersistenceAsync",
+        "callExpression": "hydratePersistenceAsync",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "createLegendStatePersistence",
+        "toSymbol": "createStatusSubscription",
+        "callExpression": "createStatusSubscription",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "toSymbol": "listener",
+        "callExpression": "listener",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "toSymbol": "normalize",
+        "callExpression": "statePaths.normalize",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "toSymbol": "areRelated",
+        "callExpression": "statePaths.areRelated",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "toSymbol": "scheduleWrite",
+        "callExpression": "scheduleWrite",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "scheduleWrite",
+        "toSymbol": "selectPersistedState",
+        "callExpression": "selectPersistedState",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "scheduleWrite",
+        "toSymbol": "readRootState",
+        "callExpression": "context.readRootState",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "toSymbol": "publishStatus",
+        "callExpression": "publishStatus",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "toSymbol": "createPersistenceFailure",
+        "callExpression": "createPersistenceFailure",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "hydratePersistenceAsync",
+        "toSymbol": "initializePersistenceAsync",
+        "callExpression": "initializePersistenceAsync",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "initializePersistenceAsync",
+        "toSymbol": "failInitialization",
+        "callExpression": "failInitialization",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "initializePersistenceAsync",
+        "toSymbol": "publishStatus",
+        "callExpression": "publishStatus",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "initializePersistenceAsync",
+        "toSymbol": "applyReadResult",
+        "callExpression": "applyReadResult",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "initializePersistenceAsync",
+        "toSymbol": "createPersistenceError",
+        "callExpression": "createPersistenceError",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "applyReadResult",
+        "toSymbol": "failInitialization",
+        "callExpression": "failInitialization",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "applyReadResult",
+        "toSymbol": "createPersistenceError",
+        "callExpression": "createPersistenceError",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "applyReadResult",
+        "toSymbol": "publishStatus",
+        "callExpression": "publishStatus",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "applyReadResult",
+        "toSymbol": "parsePersistedState",
+        "callExpression": "parsePersistedState",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "applyReadResult",
+        "toSymbol": "applyPersistedState",
+        "callExpression": "applyPersistedState",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "applyReadResult",
+        "toSymbol": "readRootState",
+        "callExpression": "context.readRootState",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "applyReadResult",
+        "toSymbol": "replaceRootState",
+        "callExpression": "context.replaceRootState",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "applyReadResult",
+        "toSymbol": "emit",
+        "callExpression": "context.emit",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "failInitialization",
+        "toSymbol": "publishStatus",
+        "callExpression": "publishStatus",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "resolvePersistencePaths",
+        "toSymbol": "createError",
+        "callExpression": "statePaths.createError",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "resolvePersistencePaths",
+        "toSymbol": "createDataResult",
+        "callExpression": "statePaths.createDataResult",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "toSymbol": "read",
+        "callExpression": "statePaths.read",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "toSymbol": "set",
+        "callExpression": "statePaths.set",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "parsePersistedState",
+        "toSymbol": "isPlainRecord",
+        "callExpression": "statePaths.isPlainRecord",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "parsePersistedState",
+        "toSymbol": "isSerializableValue",
+        "callExpression": "isSerializableValue",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "parsePersistedState",
+        "toSymbol": "createDataResult",
+        "callExpression": "statePaths.createDataResult",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "parsePersistedState",
+        "toSymbol": "createError",
+        "callExpression": "statePaths.createError",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "src/features/state-persistence/createLegendStatePersistence.ts",
+        "toSymbol": "delete",
+        "callExpression": "statePaths.delete",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "applyPersistedState",
+        "toSymbol": "createDataResult",
+        "callExpression": "statePaths.createDataResult",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "createPersistenceFailure",
+        "toSymbol": "createPersistenceError",
+        "callExpression": "createPersistenceError",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
       }
     ],
     "typeReferences": [
+      {
+        "fromSymbol": "createLegendStateAdapter",
+        "toType": "LegendStateAdapter",
+        "sourcePath": "src/index.ts"
+      },
       {
         "fromSymbol": "createLegendStateAdapter",
         "toType": "LegendStateAdapterOptions",
         "sourcePath": "src/index.ts"
       },
       {
-        "fromSymbol": "createLegendStateAdapter",
-        "toType": "StateAdapter",
+        "fromSymbol": "LegendStatePersistence",
+        "toType": "LegendStatePersistenceStatus",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "LegendStatePersistence",
+        "toType": "StateResult",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "LegendStatePersistence",
+        "toType": "StateSubscription",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "LegendStatePersistenceOptions",
+        "toType": "LocalStorePort",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "LegendStatePersistenceOptions",
+        "toType": "StatePath",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "LegendStatePersistenceStatus",
+        "toType": "StateAdapterError",
+        "sourcePath": "src/features/state-persistence/createLegendStatePersistence.ts"
+      },
+      {
+        "fromSymbol": "LegendStateAdapterOptions",
+        "toType": "LegendStatePersistenceOptions",
         "sourcePath": "src/index.ts"
       },
       {

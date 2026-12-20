@@ -133,9 +133,19 @@
       <small>2 functions</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/state-adapter/statePaths.ts">
+      src/features/state-adapter/statePaths.ts
+      <small>10 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/state-persistence/createLegendStatePersistence.ts">
+      src/features/state-persistence/createLegendStatePersistence.ts
+      <small>15 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/index.ts">
       src/index.ts
-      <small>21 functions</small>
+      <small>13 functions</small>
     </button>
   </li>
           </ul>
@@ -147,9 +157,9 @@
     <section class="panel">
       <h2>Package overview</h2>
       <div class="summary">
-        <div><strong>2</strong><span class="muted">public exports</span></div>
+        <div><strong>6</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>2</strong><span class="muted">modules</span></div>
+        <div><strong>5</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -159,14 +169,7 @@
     </section>
 
     
-    <section class="panel">
-    <h2>Policy findings</h2>
-    <article class="item" data-search="documentation.public-function.description warning Exported function createLegendStateAdapter has no documentation description. src/index.ts">
-          <h3>documentation.public-function.description</h3>
-          <p><strong>warning</strong> — Exported function createLegendStateAdapter has no documentation description.</p>
-          <p class="muted"><code>src/index.ts:52</code></p>
-        </article>
-  </section>
+    <section class="panel"><h2>Policy</h2><p>No documentation findings.</p></section>
     <section class="panel">
       <h2>Modules</h2>
       <article class="item" data-search="src/features/state-adapter/applyStateUpdate.ts applyStateUpdate">
@@ -174,29 +177,141 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>applyStateUpdate</code></p>
-  </article><article class="item" data-search="src/index.ts src/features/state-adapter/applyStateUpdate.ts createLegendStateAdapter LegendStateAdapterOptions">
+  </article><article class="item" data-search="src/features/state-adapter/statePaths.ts src/types/state.ts statePaths">
+    <h3>src/features/state-adapter/statePaths.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/state.ts</code></p>
+    <p><strong>Exports:</strong> <code>statePaths</code></p>
+  </article><article class="item" data-search="src/features/state-persistence/createLegendStatePersistence.ts src/features/state-adapter/statePaths.ts src/types/state.ts createLegendStatePersistence LegendStatePersistence LegendStatePersistenceOptions LegendStatePersistenceStatus">
+    <h3>src/features/state-persistence/createLegendStatePersistence.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/state-adapter/statePaths.ts</code>, <code>src/types/state.ts</code></p>
+    <p><strong>Exports:</strong> <code>createLegendStatePersistence</code>, <code>LegendStatePersistence</code>, <code>LegendStatePersistenceOptions</code>, <code>LegendStatePersistenceStatus</code></p>
+  </article><article class="item" data-search="src/index.ts src/features/state-adapter/applyStateUpdate.ts src/features/state-adapter/statePaths.ts src/features/state-persistence/createLegendStatePersistence.ts src/types/state.ts createLegendStateAdapter LegendStateAdapter LegendStateAdapterOptions LegendStatePersistence LegendStatePersistenceOptions LegendStatePersistenceStatus">
     <h3>src/index.ts</h3>
     <p class="muted">Configured entrypoint</p>
-    <p><strong>Dependencies:</strong> <code>src/features/state-adapter/applyStateUpdate.ts</code></p>
-    <p><strong>Exports:</strong> <code>createLegendStateAdapter</code>, <code>LegendStateAdapterOptions</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/state-adapter/applyStateUpdate.ts</code>, <code>src/features/state-adapter/statePaths.ts</code>, <code>src/features/state-persistence/createLegendStatePersistence.ts</code>, <code>src/types/state.ts</code></p>
+    <p><strong>Exports:</strong> <code>createLegendStateAdapter</code>, <code>LegendStateAdapter</code>, <code>LegendStateAdapterOptions</code>, <code>LegendStatePersistence</code>, <code>LegendStatePersistenceOptions</code>, <code>LegendStatePersistenceStatus</code></p>
+  </article><article class="item" data-search="src/types/state.ts PathResolutionResult StateRecord">
+    <h3>src/types/state.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>PathResolutionResult</code>, <code>StateRecord</code></p>
   </article>
     </section>
     <section class="panel">
       <h2>Public API</h2>
       
             <section>
-              <h3>src/index.ts</h3>
-              <article class="item" id="symbol-createlegendstateadapter" data-search="createLegendStateAdapter  function src/index.ts  LegendStateAdapterOptions (options?: LegendStateAdapterOptions) =&gt; StateAdapter">
-    <h4>createLegendStateAdapter</h4>
+              <h3>src/features/state-persistence/createLegendStatePersistence.ts</h3>
+              <article class="item" id="symbol-legendstatepersistence" data-search="LegendStatePersistence  type src/features/state-persistence/createLegendStatePersistence.ts Observes and explicitly initializes selected-path persistence. LegendStatePersistenceStatus">
+    <h4>LegendStatePersistence</h4>
     
-    <p class="muted">function • <code>src/index.ts:52:1</code></p>
-    
+    <p class="muted">type • <code>src/features/state-persistence/createLegendStatePersistence.ts:27:1</code></p>
+    <p>Observes and explicitly initializes selected-path persistence.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">LegendStateAdapterOptions</li></ul></div>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">LegendStatePersistenceStatus</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>getStatus</code></td>
+            <td>method</td>
+            <td><code>() =&gt; LegendStatePersistenceStatus</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>hydrateAsync</code></td>
+            <td>method</td>
+            <td><code>() =&gt; Promise&lt;StateResult&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>subscribe</code></td>
+            <td>method</td>
+            <td><code>(listener: (status: LegendStatePersistenceStatus) =&gt; void) =&gt; StateSubscription</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-legendstatepersistenceoptions" data-search="LegendStatePersistenceOptions  type src/features/state-persistence/createLegendStatePersistence.ts Selects the ordinary state paths persisted through a caller-provided local store.">
+    <h4>LegendStatePersistenceOptions</h4>
+    
+    <p class="muted">type • <code>src/features/state-persistence/createLegendStatePersistence.ts:14:1</code></p>
+    <p>Selects the ordinary state paths persisted through a caller-provided local store.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>key</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>paths</code></td>
+            <td>property</td>
+            <td><code>readonly StatePath[]</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>store</code></td>
+            <td>property</td>
+            <td><code>LocalStorePort</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-legendstatepersistencestatus" data-search="LegendStatePersistenceStatus  type src/features/state-persistence/createLegendStatePersistence.ts Describes whether explicitly configured persistence is ready or failed.">
+    <h4>LegendStatePersistenceStatus</h4>
+    
+    <p class="muted">type • <code>src/features/state-persistence/createLegendStatePersistence.ts:21:1</code></p>
+    <p>Describes whether explicitly configured persistence is ready or failed.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>error</code></td>
+            <td>property</td>
+            <td><code>StateAdapterError | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>state</code></td>
+            <td>property</td>
+            <td><code>&quot;idle&quot; | &quot;hydrating&quot; | &quot;ready&quot; | &quot;failed&quot;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article>
+            </section>
+            <section>
+              <h3>src/index.ts</h3>
+              <article class="item" id="symbol-createlegendstateadapter" data-search="createLegendStateAdapter  function src/index.ts Creates an in-memory Legend adapter with optional explicit selected-path persistence. LegendStateAdapter LegendStateAdapterOptions (options?: LegendStateAdapterOptions) =&gt; LegendStateAdapter">
+    <h4>createLegendStateAdapter</h4>
+    
+    <p class="muted">function • <code>src/index.ts:59:1</code></p>
+    <p>Creates an in-memory Legend adapter with optional explicit selected-path persistence.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">LegendStateAdapter</li><li class="chip">LegendStateAdapterOptions</li></ul></div>
     <div>
         <h5>Signature</h5>
-        <pre>(options?: LegendStateAdapterOptions) =&gt; StateAdapter</pre>
+        <pre>(options?: LegendStateAdapterOptions) =&gt; LegendStateAdapter</pre>
         <table>
                 <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                 <tbody>
@@ -208,17 +323,27 @@
                       </tr>
                 </tbody>
               </table>
-        <p><strong>Returns:</strong> <code>StateAdapter</code></p>
+        <p><strong>Returns:</strong> <code>LegendStateAdapter</code></p>
       </div>
     
-  </article><article class="item" id="symbol-legendstateadapteroptions" data-search="LegendStateAdapterOptions  type src/index.ts ">
-    <h4>LegendStateAdapterOptions</h4>
+  </article><article class="item" id="symbol-legendstateadapter" data-search="LegendStateAdapter  unknown src/index.ts ">
+    <h4>LegendStateAdapter</h4>
     
-    <p class="muted">type • <code>src/index.ts:15:1</code></p>
+    <p class="muted">unknown • <code>src/index.ts:32:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
+  </article><article class="item" id="symbol-legendstateadapteroptions" data-search="LegendStateAdapterOptions  type src/index.ts  LegendStatePersistenceOptions">
+    <h4>LegendStateAdapterOptions</h4>
+    
+    <p class="muted">type • <code>src/index.ts:27:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">LegendStatePersistenceOptions</li></ul></div>
     
     <table>
     <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
@@ -227,6 +352,12 @@
             <td><code>initialState</code></td>
             <td>property</td>
             <td><code>Record&lt;string, import(&quot;@ankhorage/contracts&quot;).SerializableValue&gt; | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>persistence</code></td>
+            <td>property</td>
+            <td><code>LegendStatePersistenceOptions | undefined</code></td>
             <td>no</td>
             <td></td>
           </tr>
@@ -250,8 +381,20 @@
   package__ankhorage_state_legend --&gt; entrypoint_src_index_ts
   module_src_features_state_adapter_applyStateUpdate_ts[&quot;src/features/state-adapter/applyStateUpdate.ts&quot;]
   package__ankhorage_state_legend -.-&gt; module_src_features_state_adapter_applyStateUpdate_ts
+  module_src_features_state_adapter_statePaths_ts[&quot;src/features/state-adapter/statePaths.ts&quot;]
+  package__ankhorage_state_legend -.-&gt; module_src_features_state_adapter_statePaths_ts
+  module_src_features_state_adapter_statePaths_ts --&gt; module_src_types_state_ts
+  module_src_features_state_persistence_createLegendStatePersistence_ts[&quot;src/features/state-persistence/createLegendStatePersistence.ts&quot;]
+  package__ankhorage_state_legend -.-&gt; module_src_features_state_persistence_createLegendStatePersistence_ts
+  module_src_features_state_persistence_createLegendStatePersistence_ts --&gt; module_src_features_state_adapter_statePaths_ts
+  module_src_features_state_persistence_createLegendStatePersistence_ts --&gt; module_src_types_state_ts
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_index_ts --&gt; module_src_features_state_adapter_applyStateUpdate_ts
+  module_src_index_ts --&gt; module_src_features_state_adapter_statePaths_ts
+  module_src_index_ts --&gt; module_src_features_state_persistence_createLegendStatePersistence_ts
+  module_src_index_ts --&gt; module_src_types_state_ts
+  module_src_types_state_ts[&quot;src/types/state.ts&quot;]
+  package__ankhorage_state_legend -.-&gt; module_src_types_state_ts
 </div>
     <details>
       <summary>View Mermaid source</summary>
@@ -261,8 +404,20 @@
   package__ankhorage_state_legend --&gt; entrypoint_src_index_ts
   module_src_features_state_adapter_applyStateUpdate_ts[&quot;src/features/state-adapter/applyStateUpdate.ts&quot;]
   package__ankhorage_state_legend -.-&gt; module_src_features_state_adapter_applyStateUpdate_ts
+  module_src_features_state_adapter_statePaths_ts[&quot;src/features/state-adapter/statePaths.ts&quot;]
+  package__ankhorage_state_legend -.-&gt; module_src_features_state_adapter_statePaths_ts
+  module_src_features_state_adapter_statePaths_ts --&gt; module_src_types_state_ts
+  module_src_features_state_persistence_createLegendStatePersistence_ts[&quot;src/features/state-persistence/createLegendStatePersistence.ts&quot;]
+  package__ankhorage_state_legend -.-&gt; module_src_features_state_persistence_createLegendStatePersistence_ts
+  module_src_features_state_persistence_createLegendStatePersistence_ts --&gt; module_src_features_state_adapter_statePaths_ts
+  module_src_features_state_persistence_createLegendStatePersistence_ts --&gt; module_src_types_state_ts
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_index_ts --&gt; module_src_features_state_adapter_applyStateUpdate_ts
+  module_src_index_ts --&gt; module_src_features_state_adapter_statePaths_ts
+  module_src_index_ts --&gt; module_src_features_state_persistence_createLegendStatePersistence_ts
+  module_src_index_ts --&gt; module_src_types_state_ts
+  module_src_types_state_ts[&quot;src/types/state.ts&quot;]
+  package__ankhorage_state_legend -.-&gt; module_src_types_state_ts
 </pre>
     </details>
   </article><article class="item" data-search="Module relationships diagrams/module-relationships.mmd">
@@ -270,15 +425,33 @@
     <p class="muted"><code>diagrams/module-relationships.mmd</code></p>
     <div class="mermaid">graph LR
   module_src_features_state_adapter_applyStateUpdate_ts[&quot;src/features/state-adapter/applyStateUpdate.ts&quot;]
+  module_src_features_state_adapter_statePaths_ts[&quot;src/features/state-adapter/statePaths.ts&quot;]
+  module_src_features_state_persistence_createLegendStatePersistence_ts[&quot;src/features/state-persistence/createLegendStatePersistence.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
+  module_src_types_state_ts[&quot;src/types/state.ts&quot;]
+  module_src_features_state_adapter_statePaths_ts --&gt; module_src_types_state_ts
+  module_src_features_state_persistence_createLegendStatePersistence_ts --&gt; module_src_features_state_adapter_statePaths_ts
+  module_src_features_state_persistence_createLegendStatePersistence_ts --&gt; module_src_types_state_ts
   module_src_index_ts --&gt; module_src_features_state_adapter_applyStateUpdate_ts
+  module_src_index_ts --&gt; module_src_features_state_adapter_statePaths_ts
+  module_src_index_ts --&gt; module_src_features_state_persistence_createLegendStatePersistence_ts
+  module_src_index_ts --&gt; module_src_types_state_ts
 </div>
     <details>
       <summary>View Mermaid source</summary>
       <pre>graph LR
   module_src_features_state_adapter_applyStateUpdate_ts[&quot;src/features/state-adapter/applyStateUpdate.ts&quot;]
+  module_src_features_state_adapter_statePaths_ts[&quot;src/features/state-adapter/statePaths.ts&quot;]
+  module_src_features_state_persistence_createLegendStatePersistence_ts[&quot;src/features/state-persistence/createLegendStatePersistence.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
+  module_src_types_state_ts[&quot;src/types/state.ts&quot;]
+  module_src_features_state_adapter_statePaths_ts --&gt; module_src_types_state_ts
+  module_src_features_state_persistence_createLegendStatePersistence_ts --&gt; module_src_features_state_adapter_statePaths_ts
+  module_src_features_state_persistence_createLegendStatePersistence_ts --&gt; module_src_types_state_ts
   module_src_index_ts --&gt; module_src_features_state_adapter_applyStateUpdate_ts
+  module_src_index_ts --&gt; module_src_features_state_adapter_statePaths_ts
+  module_src_index_ts --&gt; module_src_features_state_persistence_createLegendStatePersistence_ts
+  module_src_index_ts --&gt; module_src_types_state_ts
 </pre>
     </details>
   </article><article class="item" data-search="Export graph diagrams/export-graph.mmd">
@@ -286,77 +459,51 @@
     <p class="muted"><code>diagrams/export-graph.mmd</code></p>
     <div class="mermaid">graph LR
   module_src_features_state_adapter_applyStateUpdate_ts[&quot;src/features/state-adapter/applyStateUpdate.ts&quot;]
+  module_src_features_state_adapter_statePaths_ts[&quot;src/features/state-adapter/statePaths.ts&quot;]
+  module_src_features_state_persistence_createLegendStatePersistence_ts[&quot;src/features/state-persistence/createLegendStatePersistence.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
+  module_src_types_state_ts[&quot;src/types/state.ts&quot;]
   export_createLegendStateAdapter[&quot;createLegendStateAdapter&quot;]
   module_src_index_ts --&gt; export_createLegendStateAdapter
+  export_createLegendStateAdapter -.-&gt; export_LegendStateAdapter
   export_createLegendStateAdapter -.-&gt; export_LegendStateAdapterOptions
+  export_LegendStateAdapter[&quot;LegendStateAdapter&quot;]
+  module_src_index_ts --&gt; export_LegendStateAdapter
   export_LegendStateAdapterOptions[&quot;LegendStateAdapterOptions&quot;]
   module_src_index_ts --&gt; export_LegendStateAdapterOptions
+  export_LegendStateAdapterOptions -.-&gt; export_LegendStatePersistenceOptions
+  export_LegendStatePersistence[&quot;LegendStatePersistence&quot;]
+  module_src_features_state_persistence_createLegendStatePersistence_ts --&gt; export_LegendStatePersistence
+  export_LegendStatePersistence -.-&gt; export_LegendStatePersistenceStatus
+  export_LegendStatePersistenceOptions[&quot;LegendStatePersistenceOptions&quot;]
+  module_src_features_state_persistence_createLegendStatePersistence_ts --&gt; export_LegendStatePersistenceOptions
+  export_LegendStatePersistenceStatus[&quot;LegendStatePersistenceStatus&quot;]
+  module_src_features_state_persistence_createLegendStatePersistence_ts --&gt; export_LegendStatePersistenceStatus
 </div>
     <details>
       <summary>View Mermaid source</summary>
       <pre>graph LR
   module_src_features_state_adapter_applyStateUpdate_ts[&quot;src/features/state-adapter/applyStateUpdate.ts&quot;]
+  module_src_features_state_adapter_statePaths_ts[&quot;src/features/state-adapter/statePaths.ts&quot;]
+  module_src_features_state_persistence_createLegendStatePersistence_ts[&quot;src/features/state-persistence/createLegendStatePersistence.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
+  module_src_types_state_ts[&quot;src/types/state.ts&quot;]
   export_createLegendStateAdapter[&quot;createLegendStateAdapter&quot;]
   module_src_index_ts --&gt; export_createLegendStateAdapter
+  export_createLegendStateAdapter -.-&gt; export_LegendStateAdapter
   export_createLegendStateAdapter -.-&gt; export_LegendStateAdapterOptions
+  export_LegendStateAdapter[&quot;LegendStateAdapter&quot;]
+  module_src_index_ts --&gt; export_LegendStateAdapter
   export_LegendStateAdapterOptions[&quot;LegendStateAdapterOptions&quot;]
   module_src_index_ts --&gt; export_LegendStateAdapterOptions
-</pre>
-    </details>
-  </article><article class="item" data-search="createLegendStateAdapter sequence diagrams/sequences/create-legend-state-adapter.mmd">
-    <h3>createLegendStateAdapter sequence</h3>
-    <p class="muted"><code>diagrams/sequences/create-legend-state-adapter.mmd</code></p>
-    <div class="mermaid">sequenceDiagram
-  participant participant_createDeleteOperation as createDeleteOperation
-  participant participant_createGetOperation as createGetOperation
-  participant participant_createLegendStateAdapter as createLegendStateAdapter
-  participant participant_createLegendStateContext as createLegendStateContext
-  participant participant_createSetOperation as createSetOperation
-  participant participant_createSubscribeOperation as createSubscribeOperation
-  participant participant_createUpdateOperation as createUpdateOperation
-  participant participant_observable as observable
-  participant_createLegendStateAdapter-&gt;&gt;participant_createLegendStateContext: createLegendStateContext()
-  participant_createLegendStateContext-&gt;&gt;participant_observable: observable()
-  participant_observable--&gt;&gt;participant_createLegendStateContext: return
-  participant_createLegendStateContext--&gt;&gt;participant_createLegendStateAdapter: return
-  participant_createLegendStateAdapter-&gt;&gt;participant_createGetOperation: createGetOperation()
-  participant_createGetOperation--&gt;&gt;participant_createLegendStateAdapter: return
-  participant_createLegendStateAdapter-&gt;&gt;participant_createSetOperation: createSetOperation()
-  participant_createSetOperation--&gt;&gt;participant_createLegendStateAdapter: return
-  participant_createLegendStateAdapter-&gt;&gt;participant_createUpdateOperation: createUpdateOperation()
-  participant_createUpdateOperation--&gt;&gt;participant_createLegendStateAdapter: return
-  participant_createLegendStateAdapter-&gt;&gt;participant_createSubscribeOperation: createSubscribeOperation()
-  participant_createSubscribeOperation--&gt;&gt;participant_createLegendStateAdapter: return
-  participant_createLegendStateAdapter-&gt;&gt;participant_createDeleteOperation: createDeleteOperation()
-  participant_createDeleteOperation--&gt;&gt;participant_createLegendStateAdapter: return
-</div>
-    <details>
-      <summary>View Mermaid source</summary>
-      <pre>sequenceDiagram
-  participant participant_createDeleteOperation as createDeleteOperation
-  participant participant_createGetOperation as createGetOperation
-  participant participant_createLegendStateAdapter as createLegendStateAdapter
-  participant participant_createLegendStateContext as createLegendStateContext
-  participant participant_createSetOperation as createSetOperation
-  participant participant_createSubscribeOperation as createSubscribeOperation
-  participant participant_createUpdateOperation as createUpdateOperation
-  participant participant_observable as observable
-  participant_createLegendStateAdapter-&gt;&gt;participant_createLegendStateContext: createLegendStateContext()
-  participant_createLegendStateContext-&gt;&gt;participant_observable: observable()
-  participant_observable--&gt;&gt;participant_createLegendStateContext: return
-  participant_createLegendStateContext--&gt;&gt;participant_createLegendStateAdapter: return
-  participant_createLegendStateAdapter-&gt;&gt;participant_createGetOperation: createGetOperation()
-  participant_createGetOperation--&gt;&gt;participant_createLegendStateAdapter: return
-  participant_createLegendStateAdapter-&gt;&gt;participant_createSetOperation: createSetOperation()
-  participant_createSetOperation--&gt;&gt;participant_createLegendStateAdapter: return
-  participant_createLegendStateAdapter-&gt;&gt;participant_createUpdateOperation: createUpdateOperation()
-  participant_createUpdateOperation--&gt;&gt;participant_createLegendStateAdapter: return
-  participant_createLegendStateAdapter-&gt;&gt;participant_createSubscribeOperation: createSubscribeOperation()
-  participant_createSubscribeOperation--&gt;&gt;participant_createLegendStateAdapter: return
-  participant_createLegendStateAdapter-&gt;&gt;participant_createDeleteOperation: createDeleteOperation()
-  participant_createDeleteOperation--&gt;&gt;participant_createLegendStateAdapter: return
+  export_LegendStateAdapterOptions -.-&gt; export_LegendStatePersistenceOptions
+  export_LegendStatePersistence[&quot;LegendStatePersistence&quot;]
+  module_src_features_state_persistence_createLegendStatePersistence_ts --&gt; export_LegendStatePersistence
+  export_LegendStatePersistence -.-&gt; export_LegendStatePersistenceStatus
+  export_LegendStatePersistenceOptions[&quot;LegendStatePersistenceOptions&quot;]
+  module_src_features_state_persistence_createLegendStatePersistence_ts --&gt; export_LegendStatePersistenceOptions
+  export_LegendStatePersistenceStatus[&quot;LegendStatePersistenceStatus&quot;]
+  module_src_features_state_persistence_createLegendStatePersistence_ts --&gt; export_LegendStatePersistenceStatus
 </pre>
     </details>
   </article>
@@ -380,93 +527,171 @@
     <p>Narrows a serializable value to an element-preserving state array.</p>
 </article>
     </section>
+  </section><section id="view-src-features-state-adapter-statepaths-ts" class="view" data-view="src/features/state-adapter/statePaths.ts" hidden>
+    <section class="panel">
+      <h2>src/features/state-adapter/statePaths.ts</h2>
+      <article class="item" data-search="normalizePath src/features/state-adapter/statePaths.ts Normalizes a StatePath into its non-empty, trimmed segments.">
+    <h3>normalizePath</h3>
+    <p class="muted"><code>src/features/state-adapter/statePaths.ts:24:1</code></p>
+    <p>Normalizes a StatePath into its non-empty, trimmed segments.</p>
+</article><article class="item" data-search="pathPartsToKey src/features/state-adapter/statePaths.ts Builds a segment-based identity so paths such as `[&#39;a.b&#39;]` and `[&#39;a&#39;, &#39;b&#39;]` never collide.">
+    <h3>pathPartsToKey</h3>
+    <p class="muted"><code>src/features/state-adapter/statePaths.ts:33:1</code></p>
+    <p>Builds a segment-based identity so paths such as `[&#39;a.b&#39;]` and `[&#39;a&#39;, &#39;b&#39;]` never collide.</p>
+</article><article class="item" data-search="areStatePathsRelated src/features/state-adapter/statePaths.ts Determines whether a mutation changes an ancestor, descendant, or exact subscription.">
+    <h3>areStatePathsRelated</h3>
+    <p class="muted"><code>src/features/state-adapter/statePaths.ts:38:1</code></p>
+    <p>Determines whether a mutation changes an ancestor, descendant, or exact subscription.</p>
+</article><article class="item" data-search="readPath src/features/state-adapter/statePaths.ts Reads a serializable state value at a path without traversing non-record values.">
+    <h3>readPath</h3>
+    <p class="muted"><code>src/features/state-adapter/statePaths.ts:50:1</code></p>
+    <p>Reads a serializable state value at a path without traversing non-record values.</p>
+</article><article class="item" data-search="setPath src/features/state-adapter/statePaths.ts Returns a state copy with a value set at the selected path.">
+    <h3>setPath</h3>
+    <p class="muted"><code>src/features/state-adapter/statePaths.ts:60:1</code></p>
+    <p>Returns a state copy with a value set at the selected path.</p>
+</article><article class="item" data-search="deletePath src/features/state-adapter/statePaths.ts Returns a state copy with the selected path removed.">
+    <h3>deletePath</h3>
+    <p class="muted"><code>src/features/state-adapter/statePaths.ts:80:1</code></p>
+    <p>Returns a state copy with the selected path removed.</p>
+</article><article class="item" data-search="createPathConflict src/features/state-adapter/statePaths.ts Creates the deterministic path-conflict error shared by set and delete operations.">
+    <h3>createPathConflict</h3>
+    <p class="muted"><code>src/features/state-adapter/statePaths.ts:100:1</code></p>
+    <p>Creates the deterministic path-conflict error shared by set and delete operations.</p>
+</article><article class="item" data-search="isPlainStateRecord src/features/state-adapter/statePaths.ts Narrows unknown values to serializable record-shaped state.">
+    <h3>isPlainStateRecord</h3>
+    <p class="muted"><code>src/features/state-adapter/statePaths.ts:112:1</code></p>
+    <p>Narrows unknown values to serializable record-shaped state.</p>
+</article><article class="item" data-search="createError src/features/state-adapter/statePaths.ts Creates one adapter error result.">
+    <h3>createError</h3>
+    <p class="muted"><code>src/features/state-adapter/statePaths.ts:117:1</code></p>
+    <p>Creates one adapter error result.</p>
+</article><article class="item" data-search="createStateDataResult src/features/state-adapter/statePaths.ts Creates one adapter data result.">
+    <h3>createStateDataResult</h3>
+    <p class="muted"><code>src/features/state-adapter/statePaths.ts:125:1</code></p>
+    <p>Creates one adapter data result.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-state-persistence-createlegendstatepersistence-ts" class="view" data-view="src/features/state-persistence/createLegendStatePersistence.ts" hidden>
+    <section class="panel">
+      <h2>src/features/state-persistence/createLegendStatePersistence.ts</h2>
+      <article class="item" data-search="createLegendStatePersistence src/features/state-persistence/createLegendStatePersistence.ts Creates explicit hydration and ordered selected-path persistence for one adapter context.">
+    <h3>createLegendStatePersistence</h3>
+    <p class="muted"><code>src/features/state-persistence/createLegendStatePersistence.ts:41:1</code></p>
+    <p>Creates explicit hydration and ordered selected-path persistence for one adapter context.</p>
+</article><article class="item" data-search="createStatusPublisher src/features/state-persistence/createLegendStatePersistence.ts Publishes persistence status changes to observers.">
+    <h3>createStatusPublisher</h3>
+    <p class="muted"><code>src/features/state-persistence/createLegendStatePersistence.ts:65:1</code></p>
+    <p>Publishes persistence status changes to observers.</p>
+</article><article class="item" data-search="createPersistenceMutationListener src/features/state-persistence/createLegendStatePersistence.ts Builds the mutation boundary that schedules only selected-path writes after readiness.">
+    <h3>createPersistenceMutationListener</h3>
+    <p class="muted"><code>src/features/state-persistence/createLegendStatePersistence.ts:76:1</code></p>
+    <p>Builds the mutation boundary that schedules only selected-path writes after readiness.</p>
+</article><article class="item" data-search="scheduleWrite src/features/state-persistence/createLegendStatePersistence.ts Schedules a selected-state snapshot after all earlier writes settle.">
+    <h3>scheduleWrite</h3>
+    <p class="muted"><code>src/features/state-persistence/createLegendStatePersistence.ts:99:1</code></p>
+    <p>Schedules a selected-state snapshot after all earlier writes settle.</p>
+</article><article class="item" data-search="hydratePersistenceAsync src/features/state-persistence/createLegendStatePersistence.ts Shares concurrent initialization and makes completed initialization idempotent.">
+    <h3>hydratePersistenceAsync</h3>
+    <p class="muted"><code>src/features/state-persistence/createLegendStatePersistence.ts:116:1</code></p>
+    <p>Shares concurrent initialization and makes completed initialization idempotent.</p>
+</article><article class="item" data-search="initializePersistenceAsync src/features/state-persistence/createLegendStatePersistence.ts Reads, validates, and applies the selected persisted snapshot once.">
+    <h3>initializePersistenceAsync</h3>
+    <p class="muted"><code>src/features/state-persistence/createLegendStatePersistence.ts:133:1</code></p>
+    <p>Reads, validates, and applies the selected persisted snapshot once.</p>
+</article><article class="item" data-search="applyReadResult src/features/state-persistence/createLegendStatePersistence.ts Applies one local-store read result to the selected in-memory paths.">
+    <h3>applyReadResult</h3>
+    <p class="muted"><code>src/features/state-persistence/createLegendStatePersistence.ts:156:1</code></p>
+    <p>Applies one local-store read result to the selected in-memory paths.</p>
+</article><article class="item" data-search="failInitialization src/features/state-persistence/createLegendStatePersistence.ts Publishes and returns one failed hydration result.">
+    <h3>failInitialization</h3>
+    <p class="muted"><code>src/features/state-persistence/createLegendStatePersistence.ts:179:1</code></p>
+    <p>Publishes and returns one failed hydration result.</p>
+</article><article class="item" data-search="createStatusSubscription src/features/state-persistence/createLegendStatePersistence.ts Creates a status subscription without exposing persistence internals.">
+    <h3>createStatusSubscription</h3>
+    <p class="muted"><code>src/features/state-persistence/createLegendStatePersistence.ts:188:1</code></p>
+    <p>Creates a status subscription without exposing persistence internals.</p>
+</article><article class="item" data-search="resolvePersistencePaths src/features/state-persistence/createLegendStatePersistence.ts Validates persistence paths so only an explicit, non-overlapping state selection is stored.">
+    <h3>resolvePersistencePaths</h3>
+    <p class="muted"><code>src/features/state-persistence/createLegendStatePersistence.ts:202:1</code></p>
+    <p>Validates persistence paths so only an explicit, non-overlapping state selection is stored.</p>
+</article><article class="item" data-search="selectPersistedState src/features/state-persistence/createLegendStatePersistence.ts Selects only configured state paths for serialization through the ordinary local-store port.">
+    <h3>selectPersistedState</h3>
+    <p class="muted"><code>src/features/state-persistence/createLegendStatePersistence.ts:229:1</code></p>
+    <p>Selects only configured state paths for serialization through the ordinary local-store port.</p>
+</article><article class="item" data-search="parsePersistedState src/features/state-persistence/createLegendStatePersistence.ts Parses and validates a serializable selected-state snapshot from the local-store port.">
+    <h3>parsePersistedState</h3>
+    <p class="muted"><code>src/features/state-persistence/createLegendStatePersistence.ts:241:1</code></p>
+    <p>Parses and validates a serializable selected-state snapshot from the local-store port.</p>
+</article><article class="item" data-search="applyPersistedState src/features/state-persistence/createLegendStatePersistence.ts Applies only configured persisted paths, including persisted removals, to the current state.">
+    <h3>applyPersistedState</h3>
+    <p class="muted"><code>src/features/state-persistence/createLegendStatePersistence.ts:256:1</code></p>
+    <p>Applies only configured persisted paths, including persisted removals, to the current state.</p>
+</article><article class="item" data-search="createPersistenceFailure src/features/state-persistence/createLegendStatePersistence.ts Creates an observable failure without exposing persisted data or provider details.">
+    <h3>createPersistenceFailure</h3>
+    <p class="muted"><code>src/features/state-persistence/createLegendStatePersistence.ts:271:1</code></p>
+    <p>Creates an observable failure without exposing persisted data or provider details.</p>
+</article><article class="item" data-search="createPersistenceError src/features/state-persistence/createLegendStatePersistence.ts Creates the public error value for one persistence failure.">
+    <h3>createPersistenceError</h3>
+    <p class="muted"><code>src/features/state-persistence/createLegendStatePersistence.ts:276:1</code></p>
+    <p>Creates the public error value for one persistence failure.</p>
+</article>
+    </section>
   </section><section id="view-src-index-ts" class="view" data-view="src/index.ts" hidden>
     <section class="panel">
       <h2>src/index.ts</h2>
-      <article class="item" data-search="createLegendStateAdapter src/index.ts ">
+      <article class="item" data-search="createLegendStateAdapter src/index.ts Creates an in-memory Legend adapter with optional explicit selected-path persistence.">
     <h3>createLegendStateAdapter</h3>
-    <p class="muted"><code>src/index.ts:52:1</code></p>
-    <p class="empty">No description available.</p>
-</article><article class="item" data-search="createLegendStateContext src/index.ts ">
+    <p class="muted"><code>src/index.ts:59:1</code></p>
+    <p>Creates an in-memory Legend adapter with optional explicit selected-path persistence.</p>
+</article><article class="item" data-search="createLegendStateContext src/index.ts Creates the observable Legend State context behind the StateAdapter boundary.">
     <h3>createLegendStateContext</h3>
-    <p class="muted"><code>src/index.ts:68:1</code></p>
-    <p class="empty">No description available.</p>
+    <p class="muted"><code>src/index.ts:82:1</code></p>
+    <p>Creates the observable Legend State context behind the StateAdapter boundary.</p>
 </article><article class="item" data-search="readRootState src/index.ts ">
     <h3>readRootState</h3>
-    <p class="muted"><code>src/index.ts:72:9</code></p>
+    <p class="muted"><code>src/index.ts:87:9</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="writeRootState src/index.ts ">
     <h3>writeRootState</h3>
-    <p class="muted"><code>src/index.ts:76:9</code></p>
+    <p class="muted"><code>src/index.ts:91:9</code></p>
     <p class="empty">No description available.</p>
-</article><article class="item" data-search="emit src/index.ts ">
-    <h3>emit</h3>
-    <p class="muted"><code>src/index.ts:81:9</code></p>
+</article><article class="item" data-search="stateMutated src/index.ts ">
+    <h3>stateMutated</h3>
+    <p class="muted"><code>src/index.ts:93:9</code></p>
     <p class="empty">No description available.</p>
-</article><article class="item" data-search="createGetOperation src/index.ts ">
+</article><article class="item" data-search="createEmitter src/index.ts Creates ordered notification delivery that handles re-entrant state mutations.">
+    <h3>createEmitter</h3>
+    <p class="muted"><code>src/index.ts:109:1</code></p>
+    <p>Creates ordered notification delivery that handles re-entrant state mutations.</p>
+</article><article class="item" data-search="createGetOperation src/index.ts Builds the StateAdapter get operation.">
     <h3>createGetOperation</h3>
-    <p class="muted"><code>src/index.ts:102:1</code></p>
-    <p class="empty">No description available.</p>
-</article><article class="item" data-search="createSetOperation src/index.ts ">
+    <p class="muted"><code>src/index.ts:133:1</code></p>
+    <p>Builds the StateAdapter get operation.</p>
+</article><article class="item" data-search="createSetOperation src/index.ts Builds the StateAdapter set operation.">
     <h3>createSetOperation</h3>
-    <p class="muted"><code>src/index.ts:113:1</code></p>
-    <p class="empty">No description available.</p>
-</article><article class="item" data-search="createUpdateOperation src/index.ts ">
-    <h3>createUpdateOperation</h3>
-    <p class="muted"><code>src/index.ts:128:1</code></p>
-    <p class="empty">No description available.</p>
-</article><article class="item" data-search="createSubscribeOperation src/index.ts ">
-    <h3>createSubscribeOperation</h3>
     <p class="muted"><code>src/index.ts:146:1</code></p>
-    <p class="empty">No description available.</p>
+    <p>Builds the StateAdapter set operation.</p>
+</article><article class="item" data-search="createUpdateOperation src/index.ts Builds the StateAdapter append update operation.">
+    <h3>createUpdateOperation</h3>
+    <p class="muted"><code>src/index.ts:162:1</code></p>
+    <p>Builds the StateAdapter append update operation.</p>
+</article><article class="item" data-search="createSubscribeOperation src/index.ts Builds the StateAdapter subscription operation.">
+    <h3>createSubscribeOperation</h3>
+    <p class="muted"><code>src/index.ts:184:1</code></p>
+    <p>Builds the StateAdapter subscription operation.</p>
 </article><article class="item" data-search="wrappedListener src/index.ts ">
     <h3>wrappedListener</h3>
-    <p class="muted"><code>src/index.ts:158:11</code></p>
+    <p class="muted"><code>src/index.ts:193:11</code></p>
     <p class="empty">No description available.</p>
-</article><article class="item" data-search="createDeleteOperation src/index.ts ">
+</article><article class="item" data-search="createDeleteOperation src/index.ts Builds the StateAdapter delete operation.">
     <h3>createDeleteOperation</h3>
-    <p class="muted"><code>src/index.ts:175:1</code></p>
-    <p class="empty">No description available.</p>
-</article><article class="item" data-search="normalizePath src/index.ts ">
-    <h3>normalizePath</h3>
-    <p class="muted"><code>src/index.ts:187:1</code></p>
-    <p class="empty">No description available.</p>
-</article><article class="item" data-search="pathPartsToKey src/index.ts Builds a segment-based identity so paths such as `[&quot;a.b&quot;]` and `[&quot;a&quot;, &quot;b&quot;]` never collide.">
-    <h3>pathPartsToKey</h3>
-    <p class="muted"><code>src/index.ts:202:1</code></p>
-    <p>Builds a segment-based identity so paths such as `[&quot;a.b&quot;]` and `[&quot;a&quot;, &quot;b&quot;]` never collide.</p>
-</article><article class="item" data-search="areStatePathsRelated src/index.ts Determines whether a mutation changes an ancestor, descendant, or exact subscription.">
-    <h3>areStatePathsRelated</h3>
-    <p class="muted"><code>src/index.ts:207:1</code></p>
-    <p>Determines whether a mutation changes an ancestor, descendant, or exact subscription.</p>
+    <p class="muted"><code>src/index.ts:210:1</code></p>
+    <p>Builds the StateAdapter delete operation.</p>
 </article><article class="item" data-search="deliverNotification src/index.ts Notifies every related subscription with the value read from the notification&#39;s state.">
     <h3>deliverNotification</h3>
-    <p class="muted"><code>src/index.ts:219:1</code></p>
+    <p class="muted"><code>src/index.ts:223:1</code></p>
     <p>Notifies every related subscription with the value read from the notification&#39;s state.</p>
-</article><article class="item" data-search="readPath src/index.ts ">
-    <h3>readPath</h3>
-    <p class="muted"><code>src/index.ts:233:1</code></p>
-    <p class="empty">No description available.</p>
-</article><article class="item" data-search="setPath src/index.ts ">
-    <h3>setPath</h3>
-    <p class="muted"><code>src/index.ts:247:1</code></p>
-    <p class="empty">No description available.</p>
-</article><article class="item" data-search="deletePath src/index.ts ">
-    <h3>deletePath</h3>
-    <p class="muted"><code>src/index.ts:288:1</code></p>
-    <p class="empty">No description available.</p>
-</article><article class="item" data-search="isPlainStateRecord src/index.ts ">
-    <h3>isPlainStateRecord</h3>
-    <p class="muted"><code>src/index.ts:325:1</code></p>
-    <p class="empty">No description available.</p>
-</article><article class="item" data-search="createError src/index.ts ">
-    <h3>createError</h3>
-    <p class="muted"><code>src/index.ts:329:1</code></p>
-    <p class="empty">No description available.</p>
-</article><article class="item" data-search="createStateDataResult src/index.ts ">
-    <h3>createStateDataResult</h3>
-    <p class="muted"><code>src/index.ts:339:1</code></p>
-    <p class="empty">No description available.</p>
 </article>
     </section>
   </section>

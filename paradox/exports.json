@@ -2,7 +2,7 @@
   {
     "name": "createLegendStateAdapter",
     "title": null,
-    "description": null,
+    "description": "Creates an in-memory Legend adapter with optional explicit selected-path persistence.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -10,18 +10,19 @@
     "modulePath": "src/index.ts",
     "sourceLocation": {
       "filePath": "src/index.ts",
-      "line": 52,
+      "line": 59,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
     "relatedSymbols": [
+      "LegendStateAdapter",
       "LegendStateAdapterOptions"
     ],
     "signatures": [
       {
-        "label": "(options?: LegendStateAdapterOptions) => StateAdapter",
+        "label": "(options?: LegendStateAdapterOptions) => LegendStateAdapter",
         "parameters": [
           {
             "name": "options",
@@ -30,10 +31,32 @@
             "description": null
           }
         ],
-        "returnType": "StateAdapter",
+        "returnType": "LegendStateAdapter",
         "returnDescription": null
       }
     ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "LegendStateAdapter",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/index.ts",
+    "sourceLocation": {
+      "filePath": "src/index.ts",
+      "line": 32,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
     "members": [],
     "structuredRows": []
   },
@@ -48,7 +71,92 @@
     "modulePath": "src/index.ts",
     "sourceLocation": {
       "filePath": "src/index.ts",
-      "line": 15,
+      "line": 27,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "LegendStatePersistenceOptions"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "initialState",
+        "kind": "property",
+        "type": "Record<string, import(\"@ankhorage/contracts\").SerializableValue> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "persistence",
+        "kind": "property",
+        "type": "LegendStatePersistenceOptions | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "LegendStatePersistence",
+    "title": null,
+    "description": "Observes and explicitly initializes selected-path persistence.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/features/state-persistence/createLegendStatePersistence.ts",
+    "sourceLocation": {
+      "filePath": "src/features/state-persistence/createLegendStatePersistence.ts",
+      "line": 27,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "LegendStatePersistenceStatus"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "getStatus",
+        "kind": "method",
+        "type": "() => LegendStatePersistenceStatus",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "hydrateAsync",
+        "kind": "method",
+        "type": "() => Promise<StateResult>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "subscribe",
+        "kind": "method",
+        "type": "(listener: (status: LegendStatePersistenceStatus) => void) => StateSubscription",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "LegendStatePersistenceOptions",
+    "title": null,
+    "description": "Selects the ordinary state paths persisted through a caller-provided local store.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/features/state-persistence/createLegendStatePersistence.ts",
+    "sourceLocation": {
+      "filePath": "src/features/state-persistence/createLegendStatePersistence.ts",
+      "line": 14,
       "column": 1
     },
     "exportPaths": [
@@ -58,10 +166,61 @@
     "signatures": [],
     "members": [
       {
-        "name": "initialState",
+        "name": "key",
         "kind": "property",
-        "type": "Record<string, import(\"@ankhorage/contracts\").SerializableValue> | undefined",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "paths",
+        "kind": "property",
+        "type": "readonly StatePath[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "store",
+        "kind": "property",
+        "type": "LocalStorePort",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "LegendStatePersistenceStatus",
+    "title": null,
+    "description": "Describes whether explicitly configured persistence is ready or failed.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/features/state-persistence/createLegendStatePersistence.ts",
+    "sourceLocation": {
+      "filePath": "src/features/state-persistence/createLegendStatePersistence.ts",
+      "line": 21,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "error",
+        "kind": "property",
+        "type": "StateAdapterError | undefined",
         "required": false,
+        "description": null
+      },
+      {
+        "name": "state",
+        "kind": "property",
+        "type": "\"idle\" | \"hydrating\" | \"ready\" | \"failed\"",
+        "required": true,
         "description": null
       }
     ],

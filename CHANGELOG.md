@@ -1,5 +1,11 @@
 # @ankhorage/state-legend
 
+## 0.2.0
+
+### Minor Changes
+
+- 7929d36: Add opt-in, provider-neutral persistence for explicitly selected non-sensitive state paths.
+
 ## 0.1.39
 
 ### Patch Changes
