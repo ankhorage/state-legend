@@ -1,3 +1,4 @@
+import { isSerializableValue } from '@ankhorage/contracts';
 import {
   type StateAdapter,
   type StateAdapterError,
@@ -8,13 +9,39 @@ import {
   type StateUpdate,
   type StateValue,
 } from '@ankhorage/contracts/state';
+import type { LocalStorePort } from '@ankhorage/store';
 import { observable } from '@legendapp/state';
 
 import { applyStateUpdate } from './features/state-adapter/applyStateUpdate';
 
 export interface LegendStateAdapterOptions {
   readonly initialState?: Record<string, StateValue>;
+  readonly persistence?: LegendStatePersistenceOptions;
 }
+
+/*** Selects the ordinary state paths persisted through a caller-provided local store. */
+export interface LegendStatePersistenceOptions {
+  readonly key: string;
+  readonly paths: readonly StatePath[];
+  readonly store: LocalStorePort;
+}
+
+/*** Describes whether explicitly configured persistence is ready or failed. */
+export interface LegendStatePersistenceStatus {
+  readonly error?: StateAdapterError;
+  readonly state: 'idle' | 'hydrating' | 'ready' | 'failed';
+}
+
+/*** Observes and explicitly initializes selected-path persistence. */
+export interface LegendStatePersistence {
+  getStatus(): LegendStatePersistenceStatus;
+  hydrateAsync(): Promise<StateResult>;
+  subscribe(listener: (status: LegendStatePersistenceStatus) => void): StateSubscription;
+}
+
+export type LegendStateAdapter = StateAdapter & {
+  readonly persistence?: LegendStatePersistence;
+};
 
 interface PathResolution {
   readonly ok: true;
@@ -46,16 +73,25 @@ interface LegendStateContext {
   readonly emit: (path: StatePath) => void;
   readonly listeners: Map<string, StateListenerEntry>;
   readonly readRootState: () => StateRecord;
+  readonly replaceRootState: (nextState: StateRecord) => void;
+  readonly stateMutated: (path: StatePath) => void;
+  readonly subscribeToMutations: (listener: (path: StatePath) => void) => void;
   readonly writeRootState: (nextState: StateRecord) => void;
 }
 
-export function createLegendStateAdapter(options: LegendStateAdapterOptions = {}): StateAdapter {
+/*** Creates an in-memory Legend adapter with optional explicit selected-path persistence. */
+export function createLegendStateAdapter(
+  options: LegendStateAdapterOptions = {},
+): LegendStateAdapter {
   const context = createLegendStateContext(options);
-  return {
+  const persistence = options.persistence
+    ? createLegendStatePersistence(options.persistence, context)
+    : undefined;
+  const adapter: LegendStateAdapter = {
     capabilities: {
       subscriptions: true,
       computed: false,
-      persistence: false,
+      persistence: persistence !== undefined,
     },
     get: createGetOperation(context),
     set: createSetOperation(context),
@@ -63,12 +99,14 @@ export function createLegendStateAdapter(options: LegendStateAdapterOptions = {}
     subscribe: createSubscribeOperation(context),
     delete: createDeleteOperation(context),
   };
+  return persistence ? { ...adapter, persistence } : adapter;
 }
 
 function createLegendStateContext(options: LegendStateAdapterOptions): LegendStateContext {
   const root$ = observable<{ state: unknown }>({ state: { ...(options.initialState ?? {}) } });
   const listeners = new Map<string, StateListenerEntry>();
   const notifications: StateNotification[] = [];
+  const mutationListeners = new Set<(path: StatePath) => void>();
   const readRootState = (): StateRecord => {
     const currentState = root$.state.get();
     return isPlainStateRecord(currentState) ? currentState : {};
@@ -76,6 +114,7 @@ function createLegendStateContext(options: LegendStateAdapterOptions): LegendSta
   const writeRootState = (nextState: StateRecord) => {
     root$.state.set(nextState);
   };
+  const replaceRootState = writeRootState;
   // Re-entrant mutations from listeners are queued so delivery stays ordered.
   let isNotifying = false;
   const emit = (path: StatePath) => {
@@ -96,7 +135,24 @@ function createLegendStateContext(options: LegendStateAdapterOptions): LegendSta
       isNotifying = false;
     }
   };
-  return { emit, listeners, readRootState, writeRootState };
+  const stateMutated = (path: StatePath) => {
+    emit(path);
+    for (const listener of mutationListeners) {
+      listener(path);
+    }
+  };
+  const subscribeToMutations = (listener: (path: StatePath) => void) => {
+    mutationListeners.add(listener);
+  };
+  return {
+    emit,
+    listeners,
+    readRootState,
+    replaceRootState,
+    stateMutated,
+    subscribeToMutations,
+    writeRootState,
+  };
 }
 
 function createGetOperation(context: LegendStateContext): StateAdapter['get'] {
@@ -120,7 +176,7 @@ function createSetOperation(context: LegendStateContext): StateAdapter['set'] {
     const nextStateResult = setPath(context.readRootState(), pathResult.parts, value);
     if (!nextStateResult.ok) return nextStateResult;
     context.writeRootState(nextStateResult.data);
-    context.emit(path);
+    context.stateMutated(path);
     return { ok: true };
   };
 }
@@ -138,7 +194,7 @@ function createUpdateOperation(context: LegendStateContext): NonNullable<StateAd
     const nextStateResult = setPath(rootState, pathResult.parts, updateResult.data);
     if (!nextStateResult.ok) return nextStateResult;
     context.writeRootState(nextStateResult.data);
-    context.emit(path);
+    context.stateMutated(path);
     return createStateDataResult(updateResult.data as TValue);
   };
 }
@@ -179,8 +235,189 @@ function createDeleteOperation(context: LegendStateContext): NonNullable<StateAd
     const nextStateResult = deletePath(context.readRootState(), pathResult.parts);
     if (!nextStateResult.ok) return nextStateResult;
     context.writeRootState(nextStateResult.data);
-    context.emit(path);
+    context.stateMutated(path);
     return { ok: true };
+  };
+}
+
+/*** Creates the explicit hydration and ordered selected-path persistence boundary. */
+function createLegendStatePersistence(
+  options: LegendStatePersistenceOptions,
+  context: LegendStateContext,
+): LegendStatePersistence {
+  const pathsResult = resolvePersistencePaths(options.paths);
+  const statusListeners = new Set<(status: LegendStatePersistenceStatus) => void>();
+  const pendingWrites = { value: Promise.resolve() };
+  const persistence = { status: { state: 'idle' } as LegendStatePersistenceStatus };
+  const publishStatus = (status: LegendStatePersistenceStatus) => {
+    persistence.status = status;
+    for (const listener of statusListeners) listener(status);
+  };
+  const persistAsync = () => {
+    if (!pathsResult.ok || persistence.status.state !== 'ready') return;
+
+    const serializedState = JSON.stringify(
+      selectPersistedState(context.readRootState(), pathsResult.data),
+    );
+    pendingWrites.value = pendingWrites.value
+      .then(async () => {
+        const result = await Promise.resolve(options.store.write(options.key, serializedState));
+        if (!result.ok) {
+          publishStatus(createPersistenceFailure('persistence_write_failed'));
+        }
+      })
+      .catch(() => {
+        publishStatus(createPersistenceFailure('persistence_write_failed'));
+      });
+  };
+  context.subscribeToMutations((path) => {
+    if (!pathsResult.ok) return;
+    const changedPath = normalizePath(path);
+    if (
+      changedPath.ok &&
+      pathsResult.data.some((persistencePath) =>
+        areStatePathsRelated(changedPath.parts, persistencePath),
+      )
+    ) {
+      persistAsync();
+    }
+  });
+  return {
+    getStatus() {
+      return persistence.status;
+    },
+    async hydrateAsync(): Promise<StateResult> {
+      if (!pathsResult.ok) {
+        publishStatus({ error: pathsResult.error, state: 'failed' });
+        return { error: pathsResult.error, ok: false };
+      }
+      if (options.key.trim().length === 0) {
+        const error = createError('invalid_persistence_key', 'Persistence key must not be empty.');
+        publishStatus({ error: error.error, state: 'failed' });
+        return error;
+      }
+
+      publishStatus({ state: 'hydrating' });
+      try {
+        const readResult = await Promise.resolve(options.store.read(options.key));
+        if (!readResult.ok) {
+          const error = createPersistenceFailure('persistence_read_failed');
+          publishStatus(error);
+          return { error: error.error as StateAdapterError, ok: false };
+        }
+        if (readResult.data === undefined) {
+          publishStatus({ state: 'ready' });
+          return { ok: true };
+        }
+        const parsed = parsePersistedState(readResult.data);
+        if (!parsed.ok) {
+          publishStatus({ error: parsed.error, state: 'failed' });
+          return { error: parsed.error, ok: false };
+        }
+        const hydratedState = applyPersistedState(
+          context.readRootState(),
+          parsed.data,
+          pathsResult.data,
+        );
+        if (!hydratedState.ok) {
+          publishStatus({ error: hydratedState.error, state: 'failed' });
+          return hydratedState;
+        }
+        context.replaceRootState(hydratedState.data);
+        for (const persistencePath of pathsResult.data) context.emit(persistencePath);
+        publishStatus({ state: 'ready' });
+        return { ok: true };
+      } catch {
+        const error = createPersistenceFailure('persistence_read_failed');
+        publishStatus(error);
+        return { error: error.error as StateAdapterError, ok: false };
+      }
+    },
+    subscribe(listener) {
+      statusListeners.add(listener);
+      return {
+        unsubscribe() {
+          statusListeners.delete(listener);
+        },
+      };
+    },
+  };
+}
+
+/*** Validates persistence paths so only an explicit, non-overlapping state selection is stored. */
+function resolvePersistencePaths(
+  paths: readonly StatePath[],
+): StateResult<readonly (readonly string[])[]> {
+  if (paths.length === 0) {
+    return createError('invalid_persistence_path', 'Persistence requires at least one state path.');
+  }
+  const results = paths.map(normalizePath);
+  const invalidPath = results.find((result) => !result.ok);
+  if (invalidPath && !invalidPath.ok) return invalidPath;
+  const resolvedPaths = results.flatMap((result) => (result.ok ? [result.parts] : []));
+  const hasRelatedPaths = resolvedPaths.some((path, index) =>
+    resolvedPaths.some(
+      (otherPath, otherIndex) => index !== otherIndex && areStatePathsRelated(path, otherPath),
+    ),
+  );
+  if (hasRelatedPaths) {
+    return createError(
+      'invalid_persistence_path',
+      'Persistence paths must not overlap or repeat one another.',
+    );
+  }
+  return createStateDataResult(resolvedPaths);
+}
+
+/*** Selects only configured state paths for serialization through the ordinary local-store port. */
+function selectPersistedState(
+  state: StateRecord,
+  paths: readonly (readonly string[])[],
+): StateRecord {
+  return paths.reduce<StateRecord>((selectedState, path) => {
+    const value = readPath(state, path);
+    if (value === undefined) return selectedState;
+    const result = setPath(selectedState, path, value);
+    return result.ok ? result.data : selectedState;
+  }, {});
+}
+
+/*** Parses and validates a serializable selected-state snapshot from the local-store port. */
+function parsePersistedState(serializedState: string): StateResult<StateRecord> {
+  try {
+    const parsed: unknown = JSON.parse(serializedState);
+    if (!isPlainStateRecord(parsed) || !isSerializableValue(parsed)) {
+      return createError(
+        'persistence_invalid_data',
+        'Persisted state is not a serializable record.',
+      );
+    }
+    return createStateDataResult(parsed);
+  } catch {
+    return createError('persistence_invalid_data', 'Persisted state is not valid JSON.');
+  }
+}
+
+/*** Applies only configured persisted paths, including persisted removals, to the current state. */
+function applyPersistedState(
+  currentState: StateRecord,
+  persistedState: StateRecord,
+  paths: readonly (readonly string[])[],
+): StateResult<StateRecord> {
+  return paths.reduce<StateResult<StateRecord>>((stateResult, path) => {
+    if (!stateResult.ok) return stateResult;
+    const value = readPath(persistedState, path);
+    return value === undefined
+      ? deletePath(stateResult.data, path)
+      : setPath(stateResult.data, path, value);
+  }, createStateDataResult(currentState));
+}
+
+/*** Creates a failure that is observable without exposing persisted data or provider details. */
+function createPersistenceFailure(code: string): LegendStatePersistenceStatus {
+  return {
+    error: { code, message: 'Selected state persistence failed.' },
+    state: 'failed',
   };
 }
 
