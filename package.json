@@ -23,7 +23,7 @@
     "typescript"
   ],
   "dependencies": {
-    "@ankhorage/contracts": "^31.1.0",
+    "@ankhorage/contracts": "^31.2.0",
     "@ankhorage/store": "^0.2.0",
     "@legendapp/state": "beta"
   },
